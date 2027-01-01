@@ -10,6 +10,11 @@
   },
   "redirects": [
     {
+      "source": "/spawn-agent",
+      "destination": "https://spawn.grudge-studio.com",
+      "permanent": false
+    },
+    {
       "source": "/library",
       "destination": "/games",
       "permanent": false

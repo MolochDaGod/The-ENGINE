@@ -3,10 +3,12 @@ import { Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Anchor, ArrowUpRight, Bot, ChevronLeft, ChevronRight, Crown, ExternalLink, Flame, Gamepad, Layers3, LayoutDashboard, Library, Loader2, Rocket, Sparkles, Swords, Trophy } from "lucide-react";
+import { Anchor, ArrowUpRight, Bot, ChevronLeft, ChevronRight, Crown, Download, ExternalLink, Flame, Gamepad, Layers3, LayoutDashboard, Library, Loader2, Rocket, Sparkles, Swords, Trophy } from "lucide-react";
 import { useAuthModal } from "@/components/auth-modal";
 
 const SPAWN_WARLORDS = "https://www.spawn.co/@racalvin/grudge-warlords";
+const SPAWN_AGENT = "https://spawn.grudge-studio.com";
+const SPAWN_AGENT_EXE = "https://github.com/MolochDaGod/spawn-agent-worker/releases/latest/download/SpawnAgentWorker.exe";
 const OLD_LAUNCHER = "https://grudgewarlords.com";
 const PLAY_NOW = [
   { name: "Spawn Warlords", href: "https://www.spawn.co/@racalvin/grudge-warlords" },
@@ -419,6 +421,29 @@ onClick={() => openAuth({ initialTab: 'signin', reason: 'Sign in to access all G
 
           {/* Featured live games carousel */}
           <FeaturedCarousel />
+        </div>
+      </section>
+
+      {/* Spawn Agent Worker: in the browser, or the Windows app */}
+      <section id="spawn-agent" aria-labelledby="spawn-agent-title" className="relative py-12 border-t border-[hsl(43,60%,30%)]/20">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="fantasy-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
+            <img src="https://spawn.grudge-studio.com/icon-192.png" alt="" width={72} height={72} className="w-[72px] h-[72px] rounded-full flex-shrink-0" />
+            <div className="flex-1 min-w-0">
+              <h2 id="spawn-agent-title" className="text-2xl font-heading text-[hsl(45,30%,92%)]" style={{ WebkitTextFillColor: "unset" }}>Free AI agents for your Spawn games</h2>
+              <p className="text-[hsl(45,15%,70%)] mt-2 font-body max-w-2xl">
+                Your agent reads reviews, plays your game to find problems and drafts replies. You press the button before anything goes public.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild className="gilded-button">
+                <a href={SPAWN_AGENT} target="_blank" rel="noopener noreferrer"><Bot className="w-4 h-4 mr-2" /> Open in your browser</a>
+              </Button>
+              <Button asChild variant="outline" className="border-[hsl(43,60%,30%)] text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,16%)]">
+                <a href={SPAWN_AGENT_EXE}><Download className="w-4 h-4 mr-2" /> Download for Windows</a>
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
 
