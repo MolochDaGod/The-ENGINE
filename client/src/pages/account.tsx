@@ -32,6 +32,7 @@ import AccountSettings from "@/components/account/AccountSettings";
 import AccountCharacters from "@/components/account/AccountCharacters";
 import AccountGamesHub from "@/components/account/AccountGamesHub";
 import AccountDecks from "@/components/account/AccountDecks";
+import AccountSpawn from "@/components/account/AccountSpawn";
 import AccountIslands from "@/components/account/AccountIslands";
 
 export default function AccountPage() {
@@ -91,6 +92,7 @@ export default function AccountPage() {
             <TabsTrigger value="islands" className="data-[state=active]:bg-[hsl(43,85%,55%)]/15 data-[state=active]:text-[hsl(43,85%,55%)] text-[hsl(45,15%,55%)] text-xs font-heading">
               <Map className="w-3.5 h-3.5 mr-1.5" /> Islands
             </TabsTrigger>
+            <TabsTrigger value="spawn" className="data-[state=active]:bg-[hsl(43,85%,55%)]/15 data-[state=active]:text-[hsl(43,85%,55%)] text-[hsl(45,15%,55%)] text-xs font-heading">Spawn</TabsTrigger>
             <TabsTrigger value="pvp" className="data-[state=active]:bg-[hsl(43,85%,55%)]/15 data-[state=active]:text-[hsl(43,85%,55%)] text-[hsl(45,15%,55%)] text-xs font-heading">
               <Swords className="w-3.5 h-3.5 mr-1.5" /> PvP
             </TabsTrigger>
@@ -124,6 +126,10 @@ export default function AccountPage() {
 
           <TabsContent value="islands" className="mt-6">
             <AccountIslands />
+          </TabsContent>
+
+          <TabsContent value="spawn" className="mt-6">
+            <AccountSpawn />
           </TabsContent>
 
           <TabsContent value="pvp" className="mt-6">
