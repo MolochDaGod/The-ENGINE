@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useLocation, useSearch } from "wouter";
 import { ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { ArcadeCard } from "@/components/arcade-card";
@@ -7,10 +8,11 @@ import { useArcade, type ArcadeEra } from "@/data/arcade";
 /** Every Grudge Studio game, from the arcade's own list. */
 export default function GameLibrary() {
   const { games, eras } = useArcade();
-  const [era, setEra] = useState<ArcadeEra | "">(() => {
-    const e = new URLSearchParams(window.location.search).get("era") ?? "";
-    return e in eras ? (e as ArcadeEra) : "";
-  });
+  // The address holds the era, so menu links, the back button and shared links all show the right games
+  const wanted = new URLSearchParams(useSearch()).get("era") ?? "";
+  const era: ArcadeEra | "" = Object.keys(eras).includes(wanted) ? (wanted as ArcadeEra) : "";
+  const [, go] = useLocation();
+  const setEra = (e: ArcadeEra | "") => go(e ? `/games?era=${e}` : "/games", { replace: true });
   const [find, setFind] = useState("");
 
   const shown = useMemo(() => {
@@ -45,7 +47,7 @@ export default function GameLibrary() {
         {chip("", "All", games.length)}
         {(Object.keys(eras) as ArcadeEra[]).map((k) => chip(k, eras[k].name, games.filter((g) => g.era === k).length))}
       </div>
-      {era && <p className="text-sm text-[hsl(45,15%,70%)] font-body mt-3">{eras[era].about}.</p>}
+      {era && eras[era] && <p className="text-sm text-[hsl(45,15%,70%)] font-body mt-3">{eras[era].about}.</p>}
       {shown.length ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-6">
           {shown.map((g) => <ArcadeCard key={g.id} game={g} era={g.era ? eras[g.era].name : undefined} />)}

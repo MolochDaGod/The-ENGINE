@@ -110,14 +110,9 @@ export default function AccountOverview({ player }: { player: PlayerProfile }) {
             </p>
           </div>
           <div className="flex gap-2">
-            <Link href="/pvp">
+            <Link href="/games">
               <Button size="sm" className="gilded-button h-8">
-                <Swords className="w-3 h-3 mr-1" /> PvP hub
-              </Button>
-            </Link>
-            <Link href="/leaderboards?tab=competitive">
-              <Button size="sm" variant="outline" className="h-8 border-[hsl(43,60%,30%)]">
-                <Trophy className="w-3 h-3 mr-1" /> Boards
+                <Gamepad className="w-3 h-3 mr-1" /> All games
               </Button>
             </Link>
           </div>
@@ -291,9 +286,9 @@ export default function AccountOverview({ player }: { player: PlayerProfile }) {
           <h3 className="font-heading text-base text-[hsl(45,30%,92%)]" style={{ WebkitTextFillColor: "unset" }}>
             Recent Scores
           </h3>
-          <Link href="/leaderboards">
+          <Link href="/games">
             <Button variant="ghost" size="sm" className="text-[hsl(43,85%,55%)] text-xs">
-              View leaderboards
+              All games
             </Button>
           </Link>
         </div>
@@ -302,7 +297,7 @@ export default function AccountOverview({ player }: { player: PlayerProfile }) {
         ) : !scoresQuery.data?.length ? (
           <p className="text-sm text-[hsl(45,15%,60%)] font-body">
             No scores yet. Launch a fleet game from{" "}
-            <Link href="/account" className="text-[hsl(43,85%,55%)] hover:underline">Games</Link>
+            <Link href="/games" className="text-[hsl(43,85%,55%)] hover:underline">Games</Link>
             {" "}or play classics in the{" "}
             <Link href="/games" className="text-[hsl(43,85%,55%)] hover:underline">games page</Link>.
           </p>

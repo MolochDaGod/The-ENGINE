@@ -114,9 +114,9 @@ export default function ConanInfoPage() {
                 <MessageCircle className="w-4 h-4 mr-2" /> Discord
               </Button>
             </a>
-            <Link href="/pvp">
+            <Link href="/games">
               <Button variant="outline" className="border-[hsl(43,60%,30%)]/40">
-                Grudge PvP Portal
+                Grudge Studio games
               </Button>
             </Link>
           </div>

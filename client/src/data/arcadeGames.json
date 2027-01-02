@@ -291,7 +291,7 @@
    "id": "grudges-doperbud",
    "name": "Grudges",
    "short": "A rescue crew pulls your frozen escape pod aboard a station above poisoned Earth.",
-   "era": "nexus",
+   "era": "armada",
    "genre": [
     "Open World",
     "Shooter",
@@ -311,7 +311,7 @@
    "id": "grudges",
    "name": "Grudges",
    "short": "Bind a grudge. Build a camp on poisoned Earth, recruit survivors, and hold against the Hollow Lords.",
-   "era": "voxel",
+   "era": "armada",
    "genre": [
     "Colony Sim",
     "RPG",
@@ -330,7 +330,7 @@
    "id": "helix-the-infusion",
    "name": "HELIX: The Infusion",
    "short": "Four animal test subjects. One nightmare hunting them through a stormbound jungle lab.",
-   "era": "nexus",
+   "era": "armada",
    "genre": [
     "Horror",
     "Survivors",
