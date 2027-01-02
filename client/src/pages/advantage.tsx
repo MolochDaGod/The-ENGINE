@@ -3,7 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Code, Palette, Music, Map, Gamepad, Star, Zap, Users, Shield, Boxes, Wand2, Volume2, Layers, PenTool, Cpu, Globe, Sword } from "lucide-react";
 import { Link } from "wouter";
-import grudgeLogo from "@assets/uXpJmRe_1773828784729.png";
+import grudgeLogo from "@assets/grudge-logo.webp";
 
 interface ToolItem {
   name: string;

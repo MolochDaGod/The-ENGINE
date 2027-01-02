@@ -1,5 +1,5 @@
 import { Switch, Route, useLocation } from "wouter";
-import type { ComponentType } from "react";
+import { lazy, Suspense, type ComponentType } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -9,60 +9,62 @@ import { AuthModalProvider } from "@/components/auth-modal";
 import { GrudgePanelProvider, GrudgePanelTab } from "@/components/grudge-panel";
 import Header from "@/components/header";
 import Home from "@/pages/home";
-import Login from "@/pages/login";
-import AccountPage from "@/pages/account";
-import LeaderboardsPage from "@/pages/leaderboards";
-import PvpPage from "@/pages/pvp";
 import AuthPopup from "@/pages/auth-popup";
 import AuthCallback from "@/pages/auth-callback";
-import CatalogPage from "@/pages/catalog";
-import CloudPage from "@/pages/cloud";
-import Scraping from "@/pages/scraping";
-import Store from "@/pages/store";
-import TowerDefense from "@/pages/tower-defense";
-import TowerDefensePvP from "@/pages/tower-defense-pvp";
-import Avernus3D from "@/pages/avernus-3d";
-import RPGMakerStudio from "@/pages/rpg-maker-studio";
-import Yahaha3DWorld from "@/pages/yahaha-3d-world";
-import PuzzlePlatformer from "@/pages/puzzle-platformer";
-import RealAssetBrowser from "@/pages/real-asset-browser";
-import RealEngineManager from "@/pages/real-engine-manager";
-import Advantage from "@/pages/advantage";
-import SuperEngine from "@/pages/super-engine";
-import GrudgeEditor from "@/pages/grudge-editor";
-import EngineLauncher from "@/pages/engine-launcher";
-import AssetStore from "@/pages/asset-store";
-import CollaborationHub from "@/pages/collaboration-hub";
-import AdvancedEngines from "@/pages/advanced-engines";
-import AnalyticsDashboard from "@/pages/analytics-dashboard";
-import DecaySurvival from "@/pages/decay-survival";
-import Overdrive3D from "@/pages/overdrive-3d";
-import AvernusArena from "@/pages/avernus-arena";
-import Wargus from "@/pages/wargus";
-import GameLibrary from "@/pages/game-library";
-import GamePlayer from "@/pages/game-player";
-import Chat from "@/pages/chat";
-import AdminLogin from "@/pages/admin-login";
-import SystemDevPage from "@/pages/system-dev";
 import NotFound from "@/pages/not-found";
-import MageArena from "@/pages/mage-arena";
-import GrudgeControllerDemo from "@/pages/grudge-controller-demo";
-import GrudgeFishingPage from "@/pages/grudge-fishing";
-import WargusDefault from "@/pages/wargus-default";
-import AssetPipeline from "@/pages/asset-pipeline";
 
-import CharacterViewerPage from "@/pages/character-viewer";
-import CharacterRosterPage from "@/pages/character-roster";
-import GameWeaponsLibraryPage from "@/pages/game-weapons-library";
-import ConanInfoPage from "@/pages/conan-info";
-import VoxelSandbox from "@/pages/voxel-sandbox";
-import PolyFighter from "@/pages/polyfighter";
-import TerraForge from "@/pages/terraforge";
-import ForgeAccessPage from "@/pages/forge-access";
-import GrudgeBrawl from "@/pages/grudge-brawl";
 import AdminGuard from "@/components/admin-guard";
 import AdminEntryButton from "@/components/admin-entry-button";
 import { FleetConnectInit } from "@/components/fleet-connect-init";
+
+// Each page loads when it is opened, so the home page stays light
+const Login = lazy(() => import("@/pages/login"));
+const AccountPage = lazy(() => import("@/pages/account"));
+const LeaderboardsPage = lazy(() => import("@/pages/leaderboards"));
+const PvpPage = lazy(() => import("@/pages/pvp"));
+const CatalogPage = lazy(() => import("@/pages/catalog"));
+const CloudPage = lazy(() => import("@/pages/cloud"));
+const Scraping = lazy(() => import("@/pages/scraping"));
+const Store = lazy(() => import("@/pages/store"));
+const TowerDefense = lazy(() => import("@/pages/tower-defense"));
+const TowerDefensePvP = lazy(() => import("@/pages/tower-defense-pvp"));
+const Avernus3D = lazy(() => import("@/pages/avernus-3d"));
+const RPGMakerStudio = lazy(() => import("@/pages/rpg-maker-studio"));
+const Yahaha3DWorld = lazy(() => import("@/pages/yahaha-3d-world"));
+const PuzzlePlatformer = lazy(() => import("@/pages/puzzle-platformer"));
+const RealAssetBrowser = lazy(() => import("@/pages/real-asset-browser"));
+const RealEngineManager = lazy(() => import("@/pages/real-engine-manager"));
+const Advantage = lazy(() => import("@/pages/advantage"));
+const SuperEngine = lazy(() => import("@/pages/super-engine"));
+const GrudgeEditor = lazy(() => import("@/pages/grudge-editor"));
+const EngineLauncher = lazy(() => import("@/pages/engine-launcher"));
+const AssetStore = lazy(() => import("@/pages/asset-store"));
+const CollaborationHub = lazy(() => import("@/pages/collaboration-hub"));
+const AdvancedEngines = lazy(() => import("@/pages/advanced-engines"));
+const AnalyticsDashboard = lazy(() => import("@/pages/analytics-dashboard"));
+const DecaySurvival = lazy(() => import("@/pages/decay-survival"));
+const Overdrive3D = lazy(() => import("@/pages/overdrive-3d"));
+const AvernusArena = lazy(() => import("@/pages/avernus-arena"));
+const Wargus = lazy(() => import("@/pages/wargus"));
+const GameLibrary = lazy(() => import("@/pages/game-library"));
+const GamePlayer = lazy(() => import("@/pages/game-player"));
+const Chat = lazy(() => import("@/pages/chat"));
+const AdminLogin = lazy(() => import("@/pages/admin-login"));
+const SystemDevPage = lazy(() => import("@/pages/system-dev"));
+const MageArena = lazy(() => import("@/pages/mage-arena"));
+const GrudgeControllerDemo = lazy(() => import("@/pages/grudge-controller-demo"));
+const GrudgeFishingPage = lazy(() => import("@/pages/grudge-fishing"));
+const WargusDefault = lazy(() => import("@/pages/wargus-default"));
+const AssetPipeline = lazy(() => import("@/pages/asset-pipeline"));
+const CharacterViewerPage = lazy(() => import("@/pages/character-viewer"));
+const CharacterRosterPage = lazy(() => import("@/pages/character-roster"));
+const GameWeaponsLibraryPage = lazy(() => import("@/pages/game-weapons-library"));
+const ConanInfoPage = lazy(() => import("@/pages/conan-info"));
+const VoxelSandbox = lazy(() => import("@/pages/voxel-sandbox"));
+const PolyFighter = lazy(() => import("@/pages/polyfighter"));
+const TerraForge = lazy(() => import("@/pages/terraforge"));
+const ForgeAccessPage = lazy(() => import("@/pages/forge-access"));
+const GrudgeBrawl = lazy(() => import("@/pages/grudge-brawl"));
 
 const withAdminGuard = (Component: ComponentType) => {
   return function GuardedComponent() {
@@ -76,6 +78,7 @@ const withAdminGuard = (Component: ComponentType) => {
 
 function Router() {
   return (
+    <Suspense fallback={<p role="status" className="p-10 text-center text-sm opacity-70">Loading…</p>}>
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/gs" component={Home} />
@@ -226,6 +229,7 @@ function Router() {
       </Route>
       <Route component={NotFound} />
     </Switch>
+    </Suspense>
   );
 }
 

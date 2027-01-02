@@ -67,11 +67,11 @@ export interface CharacterPrefab {
   };
   /** Starting skill tree (first 3 skills per class) */
   skills: SkillTreeEntry[];
-  /** Primary card icon (race portrait from assets CDN) */
+  /** Primary card icon (race portrait) */
   iconUrl: string;
-  /** Canonical race icon — assets.grudge-studio.com/icons/pack/races */
+  /** Race icon */
   raceIconUrl: string;
-  /** Canonical class icon — assets.grudge-studio.com/icons/pack/classes */
+  /** Class icon */
   classIconUrl: string;
   /** Class color for UI */
   classColor: string;
@@ -92,23 +92,21 @@ const RACE_META: Record<RaceId, { prefix: string; faction: FactionId; modelDir: 
   undead:    { prefix: "UD_",  faction: "legion",  modelDir: "Undead" },
 };
 
-const ASSETS_CDN = "https://assets.grudge-studio.com";
 /** Open launcher race faces (verified PNG) — secondary portrait source. */
 const OPEN_RACES = "https://open.grudge-studio.com/races";
 
+// Small copies on this site. The CDN's icons/pack/races and /classes addresses hold web pages, not pictures.
 export function prefabRaceIconUrl(race: RaceId): string {
-  return `${ASSETS_CDN}/icons/pack/races/${race}.png`;
+  return `/assets/races/${race}.webp`;
 }
 
 export function prefabClassIconUrl(classId: ClassId): string {
-  // CDN has worge + worg aliases
-  const key = classId === "worge" ? "worge" : classId;
-  return `${ASSETS_CDN}/icons/pack/classes/${key}.png`;
+  return `/assets/classes/${classId}.webp`;
 }
 
 /**
  * Ordered portrait candidates for a race×class hero card.
- * Prefer race icon (always on CDN); Open race PNG; class badge as last.
+ * Race icon first, then the Open race picture; class badge as last.
  */
 export function prefabPortraitCandidates(
   race: RaceId,

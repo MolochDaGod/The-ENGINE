@@ -18,8 +18,8 @@ const PLAY_NOW = [
   { name: "Nexus Nemesis", href: "https://nemesis.grudge-studio.com" },
 ];
 const DISCORD_URL = (import.meta.env.VITE_DISCORD_URL as string | undefined) ?? "https://discord.gg/grudge";
-import grudgeLogo from "@assets/uXpJmRe_1773828784729.png";
-import homeBg from "@assets/2kljxaj_1773841543581.png";
+import grudgeLogo from "@assets/grudge-logo.webp";
+import homeBg from "@assets/home-bg.webp";
 import {
   featuredProducts,
   legacyProducts,
@@ -92,7 +92,7 @@ const ERAS: { key: EraKey; name: string; tagline: string; description: string; i
     tagline: "Dark Fantasy RPG",
     description: "The medieval dark-fantasy era. Character creation, professions, crafting, faction warfare, and Souls-like PvP combat across island territories.",
     icon: Swords,
-    bgImage: "/assets/store/dark_fantasy_scenes.png",
+    bgImage: "/assets/store/dark_fantasy_scenes.webp",
     accent: "hsl(43,85%,55%)",
     accentBorder: "hsl(43,60%,30%)",
     productIds: ["warlords", "warlord-genesis", "grudge-crafting", "grudge-angler", "match-3-grudge", "mage-arena", "avernus-arena", "tower-defense"],
@@ -103,7 +103,7 @@ const ERAS: { key: EraKey; name: string; tagline: string; description: string; i
     tagline: "Competitive Arena",
     description: "The competitive era. MOBA-style battlegrounds, RTS strategy, multiplayer racing, card duels, and wave-survival arenas with GBUX wagers and ranked ladders.",
     icon: Flame,
-    bgImage: "/assets/store/mmo_development.png",
+    bgImage: "/assets/store/mmo_development.webp",
     accent: "hsl(0,70%,55%)",
     accentBorder: "hsl(0,60%,35%)",
     productIds: ["super-engine", "betta-warlords", "nemesis-tcg", "grudge-arena", "rts-grudge", "wargus", "multiplayer-racing", "annihilate-demo", "grudge-fighter", "grudge-brawl", "voxel-sandbox", "terraforge"],
@@ -114,7 +114,7 @@ const ERAS: { key: EraKey; name: string; tagline: string; description: string; i
     tagline: "Fleet & Space Combat",
     description: "The fleet era. Dogfight gameplay, ship building, fleet command, deep-space survival, and strategic warfare — the next frontier for Grudge Studio.",
     icon: Anchor,
-    bgImage: "/assets/store/scifi_environment.png",
+    bgImage: "/assets/store/scifi_environment.webp",
     accent: "hsl(200,70%,55%)",
     accentBorder: "hsl(200,60%,30%)",
     productIds: ["survival-game", "grim-armada", "grudge-space-rts", "starway-gruda", "rts-star-armada", "mech-armada", "star-rts"],
@@ -139,9 +139,9 @@ function FeaturedCarousel() {
     "grudge-angler": "from-cyan-900/80 via-cyan-800/60 to-transparent",
   };
   const bgImages: Record<string, string> = {
-    "grudge-studio-app": "/assets/carousel/grudge-studio-bg.png",
+    "grudge-studio-app": "/assets/carousel/grudge-studio-bg.webp",
     "betta-warlords": "/assets/carousel/betta-warlords-bg.png",
-    "grudge-angler": "/assets/carousel/grudge-angler-bg.png",
+    "grudge-angler": "/assets/carousel/grudge-angler-bg.webp",
   };
   const icons: Record<string, string> = {
     "grudge-studio-app": "🏰",
@@ -154,7 +154,7 @@ function FeaturedCarousel() {
       {/* Background image */}
       {bgImages[current.id] && (
         <div className="absolute inset-0 z-0 transition-all duration-500">
-          <img src={bgImages[current.id]} alt="" className="w-full h-full object-cover" />
+          <img src={bgImages[current.id]} alt="" loading="lazy" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/60" />
         </div>
       )}
@@ -206,7 +206,7 @@ function EraSection({ era }: { era: typeof ERAS[number] }) {
       className="relative py-16 overflow-hidden border-t border-[hsl(43,60%,30%)]/20"
     >
       <div className="absolute inset-0 z-0">
-        <img src={era.bgImage} alt="" className="w-full h-full object-cover" />
+        <img src={era.bgImage} alt="" loading="lazy" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-r from-[hsl(225,30%,6%)]/95 via-[hsl(225,30%,6%)]/85 to-[hsl(225,30%,6%)]/70" />
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

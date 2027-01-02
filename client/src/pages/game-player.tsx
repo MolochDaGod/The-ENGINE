@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Maximize2, Minimize2, Gamepad, Loader2, ExternalLink, AlertTriangle } from "lucide-react";
 import type { Game } from "@shared/schema";
-import grudgeLogo from "@assets/uXpJmRe_1773828784729.png";
+import grudgeLogo from "@assets/grudge-logo.webp";
 import NotFound from "@/pages/not-found";
 import { GameCover } from "@/components/game-cover";
 import { loadRetroGameById, loadRetroCatalog } from "@/lib/retro-catalog";

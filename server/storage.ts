@@ -180,7 +180,7 @@ export class DatabaseStorage implements IStorage {
         price: 49900,
         features: ["Gaming launcher platform", "White-label solution", "Monetization tools", "Full customization"],
         category: "software",
-        image: "/assets/store/grudge_launcher.png",
+        image: "/assets/store/grudge_launcher.webp",
         isActive: true,
       },
       {
@@ -189,7 +189,7 @@ export class DatabaseStorage implements IStorage {
         price: 79900,
         features: ["3D RTS engine with Three.js", "cannon-es physics system", "AI opponent logic", "Full source code"],
         category: "software",
-        image: "/assets/store/wargus_rts_engine.png",
+        image: "/assets/store/wargus_rts_engine.webp",
         isActive: true,
       },
       {
@@ -198,7 +198,7 @@ export class DatabaseStorage implements IStorage {
         price: 29900,
         features: ["1,360+ games, 9 platforms", "EmulatorJS in-app player", "Search and filter system", "Platform cover art"],
         category: "software",
-        image: "/assets/store/retro_library.png",
+        image: "/assets/store/retro_library.webp",
         isActive: true,
       },
       {
@@ -207,7 +207,7 @@ export class DatabaseStorage implements IStorage {
         price: 149900,
         features: ["MMO architecture", "Real-time multiplayer", "Custom game mechanics", "Full source code"],
         category: "enterprise",
-        image: "/assets/store/mmo_development.png",
+        image: "/assets/store/mmo_development.webp",
         isActive: true,
       },
       {
@@ -216,7 +216,7 @@ export class DatabaseStorage implements IStorage {
         price: 199900,
         features: ["Custom development", "Scalable architecture", "Ongoing support", "Performance optimization"],
         category: "enterprise",
-        image: "/assets/store/custom_development.png",
+        image: "/assets/store/custom_development.webp",
         isActive: true,
       },
       {
@@ -225,7 +225,7 @@ export class DatabaseStorage implements IStorage {
         price: 4900,
         features: ["20+ environment scenes", "Seamless tiling textures", "PBR materials included"],
         category: "asset",
-        image: "/assets/store/dark_fantasy_scenes.png",
+        image: "/assets/store/dark_fantasy_scenes.webp",
         isActive: true,
       },
       {
@@ -234,7 +234,7 @@ export class DatabaseStorage implements IStorage {
         price: 4900,
         features: ["15+ environment scenes", "Emissive/glow materials", "Modular building pieces"],
         category: "asset",
-        image: "/assets/store/scifi_environment.png",
+        image: "/assets/store/scifi_environment.webp",
         isActive: true,
       },
       {
@@ -243,7 +243,7 @@ export class DatabaseStorage implements IStorage {
         price: 3900,
         features: ["50+ character sprites", "Walk/attack/idle animations", "Multiple factions included"],
         category: "asset",
-        image: "/assets/store/character_sprites.png",
+        image: "/assets/store/character_sprites.webp",
         isActive: true,
       },
     ];
@@ -475,12 +475,12 @@ export class DatabaseStorage implements IStorage {
     "avernus-arena": {
       title: "Avernus Arena",
       platform: "custom",
-      thumbnailUrl: "/assets/games/game_avernus_arena.png",
+      thumbnailUrl: "/assets/games/game_avernus_arena.webp",
     },
     "avernus-3d": {
       title: "Avernus 3D",
       platform: "custom",
-      thumbnailUrl: "/assets/games/game_avernus_3d.png",
+      thumbnailUrl: "/assets/games/game_avernus_3d.webp",
     },
   };
 

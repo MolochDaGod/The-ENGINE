@@ -73,6 +73,7 @@ function toAssetProxyPath(pathOrUrl: string): string {
 export function assetUrl(path: string, opts?: { preferProxy?: boolean }): string {
   if (!path) return "";
   if (/^(data:|blob:)/i.test(path)) return path;
+  if (/^\/assets\/(races|classes)\//.test(path)) return path; // on this site
 
   // Normalize legacy dead host
   const fixed = path.replace(

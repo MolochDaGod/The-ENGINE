@@ -30,7 +30,7 @@ const missing = [];
 
 for (const id of [...new Set(products)]) {
   const img = getProductImage(id);
-  const url = img && img !== "/assets/store/scifi_environment.png" ? img : getOverride(id);
+  const url = img && img !== "/assets/store/scifi_environment.webp" ? img : getOverride(id);
   if (!url) continue;
   const file = path.join(pub, url.replace(/^\//, ""));
   if (!fs.existsSync(file)) missing.push({ id, url, file });

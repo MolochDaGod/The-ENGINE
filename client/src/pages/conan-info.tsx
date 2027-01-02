@@ -46,7 +46,7 @@ export default function ConanInfoPage() {
       <div
         className="fixed inset-0 z-0 opacity-20 pointer-events-none"
         style={{
-          backgroundImage: "url(/assets/games/conan-exiles-card.jpg)",
+          backgroundImage: "url(/assets/games/conan-exiles-card.webp)",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}

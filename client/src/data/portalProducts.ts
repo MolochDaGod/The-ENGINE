@@ -30,7 +30,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["mmo", "pvp", "pvpve", "coop"],
-    image: "/assets/store/dark_fantasy_scenes.png",
+    image: "/assets/store/dark_fantasy_scenes.webp",
   },
   {
     id: "launcher",
@@ -42,7 +42,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     note: "launcher.grudge-studio.com",
-    image: "/assets/store/grudge_launcher.png",
+    image: "/assets/store/grudge_launcher.webp",
   },
   {
     id: "dashboard",
@@ -53,7 +53,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "featured",
     external: true,
     authRequired: true,
-    image: "/assets/store/mmo_development.png",
+    image: "/assets/store/mmo_development.webp",
   },
   {
     id: "ai-hub",
@@ -64,7 +64,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "featured",
     external: true,
     authRequired: true,
-    image: "/assets/store/custom_development.png",
+    image: "/assets/store/custom_development.webp",
   },
   {
     id: "wargus",
@@ -74,7 +74,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["rts", "pvp", "coop"],
-    image: "/assets/games/game_wargus_rts.png",
+    image: "/assets/games/game_wargus_rts.webp",
   },
   {
     id: "tower-defense",
@@ -84,7 +84,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["solo", "coop"],
-    image: "/assets/games/game_tower_defense.png",
+    image: "/assets/games/game_tower_defense.webp",
   },
   {
     id: "mage-arena",
@@ -96,7 +96,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["pvp", "pvpve", "arena", "coop"],
-    image: "/assets/games/mage-card.png",
+    image: "/assets/games/mage-card.webp",
   },
   {
     id: "avernus-arena",
@@ -107,7 +107,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["pvp", "pvpve", "arena"],
-    image: "/assets/games/game_avernus_arena.png",
+    image: "/assets/games/game_avernus_arena.webp",
   },
   {
     id: "multiplayer-racing",
@@ -117,7 +117,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["pvp", "arena"],
-    image: "/assets/games/game_overdrive_3d.png",
+    image: "/assets/games/game_overdrive_3d.webp",
   },
   {
     id: "annihilate-demo",
@@ -129,7 +129,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["coop", "pvpve"],
-    image: "/assets/games/game_avernus_3d.png",
+    image: "/assets/games/game_avernus_3d.webp",
   },
   {
     id: "grudge-fighter",
@@ -139,7 +139,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "live",
     section: "play",
     tags: ["pvp", "solo", "arena"],
-    image: "/assets/games/final-fighter-card.png",
+    image: "/assets/games/final-fighter-card.webp",
   },
   {
     id: "voxel-sandbox",
@@ -149,7 +149,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["solo", "coop"],
-    image: "/assets/pvp/pvp-bg-sandbox.jpg",
+    image: "/assets/pvp/pvp-bg-sandbox.webp",
   },
   {
     id: "grudge-brawl",
@@ -159,7 +159,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["pvp", "arena"],
-    image: "/assets/games/arena-card.png",
+    image: "/assets/games/arena-card.webp",
   },
   {
     id: "terraforge",
@@ -169,7 +169,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "beta",
     section: "play",
     tags: ["solo", "coop", "pvpve"],
-    image: "/assets/pvp/pvp-bg-sandbox.jpg",
+    image: "/assets/pvp/pvp-bg-sandbox.webp",
   },
   {
     id: "grudge-crafting",
@@ -181,7 +181,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["coop"],
-    image: "/assets/store/character_sprites.png",
+    image: "/assets/store/character_sprites.webp",
   },
   {
     id: "grudge-studio-client",
@@ -193,7 +193,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["mmo"],
-    image: "/assets/carousel/grudge-studio-bg.png",
+    image: "/assets/carousel/grudge-studio-bg.webp",
   },
   {
     id: "catalog",
@@ -253,7 +253,7 @@ const _PORTAL_PRODUCTS_RAW = [
     authRequired: true,
     note: "rpg-modular · embed on /super-engine",
     tags: ["pvp", "arena"],
-    image: "/assets/games/game_rpg_maker.png",
+    image: "/assets/games/game_rpg_maker.webp",
   },
   {
     id: "grudge-angler",
@@ -266,7 +266,7 @@ const _PORTAL_PRODUCTS_RAW = [
     note: "Puter",
     tags: ["solo", "coop"],
     // Branded Angeler title art (pvp-bg-fishing.jpg is mislabeled neon racing cars)
-    image: "/assets/carousel/grudge-angler-bg.png",
+    image: "/assets/carousel/grudge-angler-bg.webp",
   },
   {
     id: "grudge-studio-app",
@@ -279,7 +279,7 @@ const _PORTAL_PRODUCTS_RAW = [
     authRequired: true,
     note: "Puter",
     tags: ["mmo"],
-    image: "/assets/carousel/grudge-studio-bg.png",
+    image: "/assets/carousel/grudge-studio-bg.webp",
   },
   {
     id: "star-rts",
@@ -301,7 +301,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["solo", "coop", "pvpve"],
-    image: "/assets/games/game_decay_survival.png",
+    image: "/assets/games/game_decay_survival.webp",
   },
   // ── Armada era ──
   {
@@ -312,7 +312,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "planned",
     section: "play",
     tags: ["solo", "coop", "arena"],
-    image: "/assets/pvp/pvp-bg-scifi.jpg",
+    image: "/assets/pvp/pvp-bg-scifi.webp",
   },
   {
     id: "rts-star-armada",
@@ -332,7 +332,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "planned",
     section: "play",
     tags: ["solo", "coop", "pvp", "arena"],
-    image: "/assets/pvp/pvp-bg-scifi.jpg",
+    image: "/assets/pvp/pvp-bg-scifi.webp",
   },
   {
     id: "nemesis-tcg",
@@ -345,7 +345,7 @@ const _PORTAL_PRODUCTS_RAW = [
     authRequired: true,
     note: "Production at nemesis.grudge-studio.com",
     tags: ["pvp", "solo"],
-    image: "/assets/pvp/pvp-bg-racing.jpg",
+    image: "/assets/pvp/pvp-bg-racing.webp",
   },
   {
     id: "grudge-forge",
@@ -379,7 +379,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Unity WebGL",
     tags: ["solo"],
-    image: "/assets/games/game_puzzle_platformer.png",
+    image: "/assets/games/game_puzzle_platformer.webp",
   },
   // ── Live external games (missing from portal until now) ──
   {
@@ -403,7 +403,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     tags: ["pvp", "arena"],
     // pvp-bg-fishing.jpg is mislabeled — content is neon racing cars
-    image: "/assets/pvp/pvp-bg-fishing.jpg",
+    image: "/assets/pvp/pvp-bg-fishing.webp",
   },
   {
     id: "grudge-metaverse",
@@ -415,7 +415,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["mmo", "coop"],
-    image: "/assets/games/tavern-bg.png",
+    image: "/assets/games/tavern-bg.webp",
   },
   {
     id: "rts-grudge",
@@ -428,7 +428,7 @@ const _PORTAL_PRODUCTS_RAW = [
     authRequired: true,
     note: "Preview only — latest production was ERROR after Nexus PR 22. Keep *.vercel.app, not production.",
     tags: ["pvpve", "coop", "rts"],
-    image: "/assets/games/rts-grudge-card.jpg",
+    image: "/assets/games/rts-grudge-card.webp",
   },
   {
     id: "grudge-fishing",
@@ -441,7 +441,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     tags: ["solo"],
     // pvp-bg-tcg.jpg is mislabeled — content is misty fishing lake
-    image: "/assets/pvp/pvp-bg-tcg.jpg",
+    image: "/assets/pvp/pvp-bg-tcg.webp",
   },
   {
     id: "grudge-three-port",
@@ -453,7 +453,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["solo", "coop"],
-    image: "/assets/games/dungeon-crawler-card.png",
+    image: "/assets/games/dungeon-crawler-card.webp",
   },
   {
     id: "thc-labz-battle",
@@ -466,7 +466,7 @@ const _PORTAL_PRODUCTS_RAW = [
     authRequired: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["pvp", "solo"],
-    image: "/assets/games/thc-labz-card.png",
+    image: "/assets/games/thc-labz-card.webp",
   },
   {
     id: "dungeon-crawler",
@@ -477,7 +477,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "play",
     external: true,
     tags: ["pvp", "coop", "arena"],
-    image: "/assets/games/dungeon-crawler-card.png",
+    image: "/assets/games/dungeon-crawler-card.webp",
   },
   {
     id: "grudge-space-rts",
@@ -502,7 +502,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["pvp", "solo", "arena"],
-    image: "/assets/games/final-fighter-card.png",
+    image: "/assets/games/final-fighter-card.webp",
   },
   {
     id: "rpg-sprite-attack",
@@ -512,7 +512,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "live",
     section: "play",
     tags: ["solo", "pvp", "arena"],
-    image: "/assets/games/warrior-card.png",
+    image: "/assets/games/warrior-card.webp",
   },
   {
     id: "grudge-arena",
@@ -524,7 +524,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["pvp", "arena"],
-    image: "/assets/games/arena-card.png",
+    image: "/assets/games/arena-card.webp",
   },
   {
     id: "asset-rig-editor",
@@ -556,7 +556,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Puter",
     tags: ["solo", "pvpve"],
-    image: "/assets/games/tactical-rpg-card.png",
+    image: "/assets/games/tactical-rpg-card.webp",
   },
   {
     id: "grudge-warlords-rts",
@@ -568,7 +568,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["rts", "pvp", "coop"],
-    image: "/assets/games/rts-grudge-card.jpg",
+    image: "/assets/games/rts-grudge-card.webp",
   },
   {
     id: "warlord-genesis",
@@ -581,7 +581,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
     tags: ["rts", "pvp", "arena", "coop"],
-    image: "/assets/games/race-select-card.png",
+    image: "/assets/games/race-select-card.webp",
   },
   {
     id: "grudge-pipeline",
@@ -592,7 +592,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "studio",
     external: true,
     note: "Preview only — *.vercel.app, no custom domain",
-    image: "/assets/games/pipeline-card.png",
+    image: "/assets/games/pipeline-card.webp",
   },
   {
     id: "grudge-mech-forge",
@@ -604,7 +604,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     tags: ["solo", "arena"],
     note: "mech-playground.vercel.app",
-    image: "/assets/store/scifi_environment.png",
+    image: "/assets/store/scifi_environment.webp",
   },
   {
     id: "super-engine",
@@ -614,7 +614,7 @@ const _PORTAL_PRODUCTS_RAW = [
     status: "live",
     section: "play",
     tags: ["solo"],
-    image: "/assets/store/custom_development.png",
+    image: "/assets/store/custom_development.webp",
   },
   {
     id: "wcs",
@@ -626,7 +626,7 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     authRequired: true,
     tags: ["mmo", "coop"],
-    image: "/assets/store/character_sprites.png",
+    image: "/assets/store/character_sprites.webp",
   },
   {
     id: "flare-boss-arena",
@@ -637,7 +637,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "play",
     tags: ["solo", "arena"],
     note: "Preview only — *.vercel.app, no custom domain",
-    image: "/assets/games/flare-boss-card.png",
+    image: "/assets/games/flare-boss-card.webp",
   },
   {
     id: "rpg-sprite-attack-gh",
@@ -648,7 +648,7 @@ const _PORTAL_PRODUCTS_RAW = [
     section: "play",
     external: true,
     tags: ["solo", "pvp"],
-    image: "/assets/games/tactical-rpg-card.png",
+    image: "/assets/games/tactical-rpg-card.webp",
   },
 ].map(syncProductHref);
 
