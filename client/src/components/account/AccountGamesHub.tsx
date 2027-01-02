@@ -139,7 +139,7 @@ export default function AccountGamesHub({ compact = false }: { compact?: boolean
                 Recent Plays
               </h3>
               <p className="text-xs text-[hsl(45,15%,55%)] font-body mt-0.5">
-                Fleet launches and retro scores on one timeline.
+                Everything you played, newest first.
               </p>
             </div>
             <Link href="/super-engine">
@@ -153,7 +153,7 @@ export default function AccountGamesHub({ compact = false }: { compact?: boolean
           ) : !recentPlays.length ? (
             <p className="text-sm text-[hsl(45,15%,60%)] font-body">
               No plays yet. Launch a fleet game below or browse the{" "}
-              <Link href="/games" className="text-[hsl(43,85%,55%)] hover:underline">retro library</Link>.
+              <Link href="/games" className="text-[hsl(43,85%,55%)] hover:underline">games page</Link>.
             </p>
           ) : (
             <ul className="divide-y divide-[hsl(43,60%,30%)]/15">
@@ -165,7 +165,7 @@ export default function AccountGamesHub({ compact = false }: { compact?: boolean
                   <div className="min-w-0 flex-1">
                     <span className="text-sm font-medium truncate block">{row.title}</span>
                     <span className="text-[10px] text-[hsl(45,15%,60%)] font-body">
-                      {row.category === "fleet" ? "Fleet" : "Retro"} · {new Date(row.lastPlayedAt).toLocaleDateString()}
+                      {row.category === "fleet" ? "Fleet" : "Arcade"} · {new Date(row.lastPlayedAt).toLocaleDateString()}
                       {row.playCount > 1 ? ` · ${row.playCount} plays` : ""}
                     </span>
                   </div>
@@ -204,7 +204,7 @@ export default function AccountGamesHub({ compact = false }: { compact?: boolean
                 Game Library
               </h3>
               <p className="text-xs text-[hsl(45,15%,55%)] font-body mt-0.5">
-                New fleet games, retro catalog, or everything at once.
+                Studio games, the arcade, or everything at once.
               </p>
             </div>
             <TabsList className="bg-[hsl(225,25%,10%)] border border-[hsl(43,60%,30%)]/15 rounded-lg p-1 h-auto">
@@ -212,7 +212,7 @@ export default function AccountGamesHub({ compact = false }: { compact?: boolean
                 New Games
               </TabsTrigger>
               <TabsTrigger value="retro" className="text-xs data-[state=active]:bg-[hsl(43,85%,55%)]/15 data-[state=active]:text-[hsl(43,85%,55%)]">
-                Retro
+                Arcade
               </TabsTrigger>
               <TabsTrigger value="all" className="text-xs data-[state=active]:bg-[hsl(43,85%,55%)]/15 data-[state=active]:text-[hsl(43,85%,55%)]">
                 All Games

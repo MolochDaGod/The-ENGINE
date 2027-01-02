@@ -10,8 +10,6 @@ import { useGrudgePanel } from "@/components/grudge-panel";
 import { useLaunchNav } from "@/hooks/useLaunchNav";
 import {
   featuredProducts,
-  legacyProducts,
-  playProducts,
   studioProducts,
   type PortalProduct,
 } from "@/data/portalProducts";
@@ -89,10 +87,9 @@ export default function Header() {
   const navLinks = [
     { name: "Warlords", href: "https://www.spawn.co/@racalvin/grudge-warlords", icon: Swords, external: true },
     { name: "Nexus", href: "/#nexus", icon: Layers3 },
+    { name: "Voxel", href: "/#voxel", icon: Gamepad },
     { name: "Armada", href: "/#armada", icon: Flame },
-    { name: "Compete", href: "/leaderboards", icon: Trophy },
     { name: "Treaty Chat", href: "/chat", icon: MessageSquare },
-    { name: "Play hub", href: "/super-engine", icon: Gamepad },
     { name: "Games", href: "/games", icon: Library },
     { name: "Forge", href: "/studio-forge", icon: Wrench },
     { name: "Studio", href: "/#studio", icon: Wrench },
@@ -131,8 +128,6 @@ export default function Header() {
                     ? false
                     : link.href === "/games"
                       ? location.startsWith("/games")
-                    : link.href === "/leaderboards"
-                        ? location.startsWith("/leaderboards")
                         : link.href === "/chat"
                           ? location.startsWith("/chat")
                           : link.href.startsWith("/#")
@@ -233,16 +228,6 @@ export default function Header() {
                   <Home className="w-4 h-4 mr-2" /> Portal Home
                 </Button>
               </Link>
-              <Link href="/leaderboards">
-                <Button variant="ghost" className="w-full justify-start text-left text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)] hover:text-[hsl(43,85%,55%)]" onClick={() => setMenuOpen(false)}>
-                  <Trophy className="w-4 h-4 mr-2" /> Leaderboards
-                </Button>
-              </Link>
-              <Link href="/pvp">
-                <Button variant="ghost" className="w-full justify-start text-left text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)] hover:text-[hsl(43,85%,55%)]" onClick={() => setMenuOpen(false)}>
-                  <Flame className="w-4 h-4 mr-2" /> PvP Hub
-                </Button>
-              </Link>
               <Link href="/chat">
                 <Button variant="ghost" className="w-full justify-start text-left text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)] hover:text-[hsl(43,85%,55%)]" onClick={() => setMenuOpen(false)}>
                   <MessageSquare className="w-4 h-4 mr-2" /> Treaty Chat
@@ -268,7 +253,7 @@ export default function Header() {
               </div>
               <Link href="/games">
                 <Button variant="ghost" className="w-full justify-start text-left text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)] hover:text-[hsl(43,85%,55%)]" onClick={() => setMenuOpen(false)}>
-                  <Library className="w-4 h-4 mr-2" /> Retro Library
+                  <Library className="w-4 h-4 mr-2" /> Games
                 </Button>
               </Link>
               {player ? (
@@ -306,22 +291,8 @@ export default function Header() {
             </div>
 
             <div className="p-4 border-b border-[hsl(43,60%,30%)]/30 space-y-3">
-              <div className="text-xs text-[hsl(43,85%,55%)] uppercase tracking-widest font-heading">Play</div>
-              {playProducts.map((product) => (
-                <ProductMenuRow key={product.id} product={product} onNavigate={() => setMenuOpen(false)} />
-              ))}
-            </div>
-
-            <div className="p-4 border-b border-[hsl(43,60%,30%)]/30 space-y-3">
               <div className="text-xs text-[hsl(43,85%,55%)] uppercase tracking-widest font-heading">Studio</div>
               {studioProducts.map((product) => (
-                <ProductMenuRow key={product.id} product={product} onNavigate={() => setMenuOpen(false)} />
-              ))}
-            </div>
-
-            <div className="p-4 space-y-3">
-              <div className="text-xs text-[hsl(43,85%,55%)] uppercase tracking-widest font-heading">Legacy / Secondary</div>
-              {legacyProducts.map((product) => (
                 <ProductMenuRow key={product.id} product={product} onNavigate={() => setMenuOpen(false)} />
               ))}
             </div>

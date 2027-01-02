@@ -1,4 +1,4 @@
-import { Switch, Route, useLocation } from "wouter";
+import { Redirect, Route, Switch, useLocation } from "wouter";
 import { lazy, Suspense, type ComponentType } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
@@ -20,8 +20,6 @@ import { FleetConnectInit } from "@/components/fleet-connect-init";
 // Each page loads when it is opened, so the home page stays light
 const Login = lazy(() => import("@/pages/login"));
 const AccountPage = lazy(() => import("@/pages/account"));
-const LeaderboardsPage = lazy(() => import("@/pages/leaderboards"));
-const PvpPage = lazy(() => import("@/pages/pvp"));
 const CatalogPage = lazy(() => import("@/pages/catalog"));
 const CloudPage = lazy(() => import("@/pages/cloud"));
 const Scraping = lazy(() => import("@/pages/scraping"));
@@ -85,8 +83,8 @@ function Router() {
       <Route path="/home" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/account" component={AccountPage} />
-      <Route path="/leaderboards" component={LeaderboardsPage} />
-      <Route path="/pvp" component={PvpPage} />
+      <Route path="/leaderboards"><Redirect to="/games" /></Route>
+      <Route path="/pvp"><Redirect to="/games" /></Route>
       <Route path="/auth/popup" component={AuthPopup} />
       <Route path="/auth/callback" component={AuthCallback} />
       <Route path="/catalog" component={CatalogPage} />
@@ -94,7 +92,8 @@ function Router() {
       <Route path="/games" component={GameLibrary} />
       <Route path="/game-library" component={GameLibrary} />
       <Route path="/play/fleet/:id" component={GamePlayer} />
-      <Route path="/play/:id" component={GamePlayer} />
+      {/* The old emulator games are gone. Their links open the new games. */}
+      <Route path="/play/:id"><Redirect to="/games" /></Route>
       <Route path="/forge" component={ForgeAccessPage} />
       <Route path="/studio-forge" component={ForgeAccessPage} />
       <Route path="/forge-access" component={ForgeAccessPage} />
@@ -223,7 +222,7 @@ function Router() {
       </Route>
       <Route path="/leaderboard">
         {() => {
-          window.location.replace("/leaderboards");
+          window.location.replace("/games");
           return null;
         }}
       </Route>

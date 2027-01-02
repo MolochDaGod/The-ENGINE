@@ -1,15 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "wouter";
-import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Anchor, ArrowUpRight, Bot, ChevronLeft, ChevronRight, Crown, Download, ExternalLink, Flame, Gamepad, Layers3, LayoutDashboard, Library, Loader2, Rocket, Sparkles, Swords, Trophy } from "lucide-react";
+import { Anchor, ArrowUpRight, Bot, Boxes, ChevronLeft, ChevronRight, Download, ExternalLink, Flame, Gamepad, LayoutDashboard, Rocket, Sparkles, Swords } from "lucide-react";
 import { useAuthModal } from "@/components/auth-modal";
 
 const SPAWN_WARLORDS = "https://www.spawn.co/@racalvin/grudge-warlords";
 const SPAWN_AGENT = "https://spawn.grudge-studio.com";
 const SPAWN_AGENT_EXE = "https://github.com/MolochDaGod/spawn-agent-worker/releases/latest/download/SpawnAgentWorker.exe";
-const OLD_LAUNCHER = "https://grudgewarlords.com";
 const PLAY_NOW = [
   { name: "Spawn Warlords", href: "https://www.spawn.co/@racalvin/grudge-warlords" },
   { name: "Grudge Open", href: "https://open.grudge-studio.com" },
@@ -22,39 +20,14 @@ import grudgeLogo from "@assets/grudge-logo.webp";
 import homeBg from "@assets/home-bg.webp";
 import {
   featuredProducts,
-  legacyProducts,
-  playProducts,
   portalStats,
   studioProducts,
-  PORTAL_PRODUCTS,
-  type PortalProduct,
 } from "@/data/portalProducts";
-import type { Game } from "@shared/schema";
-import { GameCover } from "@/components/game-cover";
 import { EraCarousel } from "@/components/era-carousel";
 import { ProductCard } from "@/components/product-card";
+import { ArcadeCard } from "@/components/arcade-card";
+import { useArcade, type ArcadeGame } from "@/data/arcade";
 import { WarlordsHeroCards } from "@/components/warlords-hero-cards";
-
-interface TopGame extends Game {
-  playerCount: number;
-  scoreCount: number;
-}
-
-interface TopPlayer {
-  userId: number;
-  username: string;
-  displayName: string | null;
-  avatarUrl: string | null;
-  totalScore: number;
-  personalBests: number;
-  globalRecords: number;
-}
-
-async function fetchJSON<T>(url: string): Promise<T> {
-  const res = await fetch(url, { credentials: "include" });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
-}
 
 const statusClasses: Record<string, string> = {
   live: "bg-[hsl(120,60%,50%)]/15 text-[hsl(120,60%,60%)] border-[hsl(120,60%,50%)]/30",
@@ -83,122 +56,91 @@ const studioPrinciples = [
   },
 ];
 
-type EraKey = "warlords" | "nexus" | "armada";
+type EraKey = "warlords" | "nexus" | "voxel" | "armada";
 
-const ERAS: { key: EraKey; name: string; tagline: string; description: string; icon: typeof Swords; bgImage: string; accent: string; accentBorder: string; productIds: string[] }[] = [
+const ERAS: { key: EraKey; name: string; tagline: string; description: string; icon: typeof Swords; bgImage: string; accent: string; accentBorder: string }[] = [
   {
     key: "warlords",
     name: "Warlords",
-    tagline: "Dark Fantasy RPG",
-    description: "The medieval dark-fantasy era. Character creation, professions, crafting, faction warfare, and Souls-like PvP combat across island territories.",
+    tagline: "Medieval and fantasy",
+    description: "Make a character, learn a craft and pick a faction. Swords, bows, magic and islands to fight over.",
     icon: Swords,
-    bgImage: "/assets/store/dark_fantasy_scenes.webp",
+    bgImage: "/assets/eras/warlords.webp",
     accent: "hsl(43,85%,55%)",
     accentBorder: "hsl(43,60%,30%)",
-    productIds: ["warlords", "warlord-genesis", "grudge-crafting", "grudge-angler", "match-3-grudge", "mage-arena", "avernus-arena", "tower-defense"],
   },
   {
     key: "nexus",
     name: "Nexus",
-    tagline: "Competitive Arena",
-    description: "The competitive era. MOBA-style battlegrounds, RTS strategy, multiplayer racing, card duels, and wave-survival arenas with GBUX wagers and ranked ladders.",
+    tagline: "Today up to the year 2200",
+    description: "Skate parks, golf, races, card games and survival. The newest and the strangest games are here.",
     icon: Flame,
-    bgImage: "/assets/store/mmo_development.webp",
+    bgImage: "/assets/eras/nexus.webp",
     accent: "hsl(0,70%,55%)",
     accentBorder: "hsl(0,60%,35%)",
-    productIds: ["super-engine", "betta-warlords", "nemesis-tcg", "grudge-arena", "rts-grudge", "wargus", "multiplayer-racing", "annihilate-demo", "grudge-fighter", "grudge-brawl", "voxel-sandbox", "terraforge"],
+  },
+  {
+    key: "voxel",
+    name: "Voxel",
+    tagline: "Worlds to build and script",
+    description: "Build it, change it and share it. Game boxes, terrain and survival worlds you can make your own.",
+    icon: Boxes,
+    bgImage: "/assets/eras/voxel.webp",
+    accent: "hsl(110,50%,55%)",
+    accentBorder: "hsl(110,40%,30%)",
   },
   {
     key: "armada",
     name: "Armada",
-    tagline: "Fleet & Space Combat",
-    description: "The fleet era. Dogfight gameplay, ship building, fleet command, deep-space survival, and strategic warfare — the next frontier for Grudge Studio.",
+    tagline: "Deep space and deep fantasy",
+    description: "Starships, mechs and older things. Command a fleet, or hatch as a dinosaur and grow.",
     icon: Anchor,
-    bgImage: "/assets/store/scifi_environment.webp",
+    bgImage: "/assets/eras/armada.webp",
     accent: "hsl(200,70%,55%)",
     accentBorder: "hsl(200,60%,30%)",
-    productIds: ["survival-game", "grim-armada", "grudge-space-rts", "starway-gruda", "rts-star-armada", "mech-armada", "star-rts"],
   },
 ];
 
-// ── Featured Live Games carousel ──
-const CAROUSEL_GAMES = ["grudge-studio-app", "betta-warlords", "grudge-angler"] as const;
+// The games shown big at the top. All of them come from the arcade's list.
+const FEATURED = ["grudge-warlords", "armada", "betta-warlords-abyssia", "spawn-skate", "pirate-king-cloud-tide", "grudge-lords"];
 
 function FeaturedCarousel() {
+  const { games, eras } = useArcade();
   const [idx, setIdx] = useState(0);
-  const items = CAROUSEL_GAMES.map(id => PORTAL_PRODUCTS.find(p => p.id === id)!).filter(Boolean);
-  const current = items[idx];
+  const items = FEATURED.map((id) => games.find((g) => g.id === id)).filter((g): g is ArcadeGame => !!g);
+  const current = items[idx % (items.length || 1)];
   if (!current) return null;
 
-  const prev = () => setIdx(i => (i - 1 + items.length) % items.length);
-  const next = () => setIdx(i => (i + 1) % items.length);
-
-  const gradients: Record<string, string> = {
-    "grudge-studio-app": "from-amber-900/80 via-amber-800/60 to-transparent",
-    "betta-warlords": "from-red-900/80 via-red-800/60 to-transparent",
-    "grudge-angler": "from-cyan-900/80 via-cyan-800/60 to-transparent",
-  };
-  const bgImages: Record<string, string> = {
-    "grudge-studio-app": "/assets/carousel/grudge-studio-bg.webp",
-    "betta-warlords": "/assets/carousel/betta-warlords-bg.png",
-    "grudge-angler": "/assets/carousel/grudge-angler-bg.webp",
-  };
-  const icons: Record<string, string> = {
-    "grudge-studio-app": "🏰",
-    "betta-warlords": "⚔️",
-    "grudge-angler": "🎣",
-  };
+  const step = (n: number) => setIdx((i) => (i + n + items.length) % items.length);
+  const arrow = "w-10 h-10 rounded-full border border-[hsl(43,60%,30%)]/60 flex items-center justify-center text-[hsl(45,30%,90%)] hover:border-[hsl(43,85%,55%)] transition-all";
 
   return (
-    <div className="relative rounded-xl overflow-hidden border-2 border-[hsl(43,60%,30%)]/40 mt-8">
-      {/* Background image */}
-      {bgImages[current.id] && (
-        <div className="absolute inset-0 z-0 transition-all duration-500">
-          <img src={bgImages[current.id]} alt="" loading="lazy" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/60" />
-        </div>
-      )}
-      <div className={`relative z-10 bg-gradient-to-r ${gradients[current.id] || 'from-gray-900/80 to-transparent'} p-6 sm:p-8 min-h-[160px] flex flex-col justify-between`}>
+    <section aria-label="Featured games" className="relative rounded-xl overflow-hidden border-2 border-[hsl(43,60%,30%)]/40 mt-8">
+      <img src={current.picture} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/30" />
+      <div className="relative z-10 p-6 sm:p-8 min-h-[220px] flex flex-col justify-between gap-5">
         <div>
-          <div className="flex items-center gap-3 mb-2">
-            <span className="text-3xl">{icons[current.id] || '🎮'}</span>
-            <div>
-              <h3 className="text-xl font-heading gold-text" style={{ WebkitTextFillColor: "unset" }}>{current.name}</h3>
-              {current.note && <Badge variant="outline" className="text-[10px] border-[hsl(43,60%,30%)]/40 text-[hsl(43,85%,55%)]">{current.note}</Badge>}
-            </div>
-            <Badge className={`ml-auto border text-[10px] uppercase tracking-wide ${statusClasses[current.status]}`}>{current.status}</Badge>
-          </div>
-          <p className="text-sm text-[hsl(45,15%,70%)] font-body max-w-xl">{current.description}</p>
+          <h2 className="text-2xl font-heading gold-text" style={{ WebkitTextFillColor: "unset" }}>{current.name}</h2>
+          <p className="text-sm text-[hsl(45,15%,85%)] font-body max-w-xl mt-2">{current.short}</p>
+          <p className="text-xs text-[hsl(45,15%,70%)] font-body mt-2">{[current.era ? eras[current.era].name : "", ...current.genre.slice(0, 2)].filter(Boolean).join(" · ")}</p>
         </div>
-        <div className="flex items-center justify-between mt-4">
-          <a href={current.href} target="_blank" rel="noopener noreferrer">
-            <Button size="sm" className="gilded-button">
-              <ArrowUpRight className="w-4 h-4 mr-1" /> Play Now
-            </Button>
-          </a>
-          <div className="flex items-center gap-3">
-            <div className="flex gap-1.5">
-              {items.map((_, i) => (
-                <button key={i} onClick={() => setIdx(i)} className={`w-2 h-2 rounded-full transition-all ${i === idx ? 'bg-[hsl(43,85%,55%)] w-5' : 'bg-[hsl(45,15%,40%)]'}`} />
-              ))}
-            </div>
-            <button onClick={prev} className="w-8 h-8 rounded-full border border-[hsl(43,60%,30%)]/40 flex items-center justify-center text-[hsl(45,15%,70%)] hover:text-white hover:border-[hsl(43,85%,55%)] transition-all">
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button onClick={next} className="w-8 h-8 rounded-full border border-[hsl(43,60%,30%)]/40 flex items-center justify-center text-[hsl(45,15%,70%)] hover:text-white hover:border-[hsl(43,85%,55%)] transition-all">
-              <ChevronRight className="w-4 h-4" />
-            </button>
+        <div className="flex items-center justify-between">
+          <Button asChild size="sm" className="gilded-button">
+            <a href={current.play}><ArrowUpRight className="w-4 h-4 mr-1" /> Play now</a>
+          </Button>
+          <div className="flex items-center gap-2">
+            <button type="button" aria-label="Previous game" onClick={() => step(-1)} className={arrow}><ChevronLeft className="w-4 h-4" /></button>
+            <button type="button" aria-label="Next game" onClick={() => step(1)} className={arrow}><ChevronRight className="w-4 h-4" /></button>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
 function EraSection({ era }: { era: typeof ERAS[number] }) {
-  const eraProducts = era.productIds
-    .map((id) => PORTAL_PRODUCTS.find((p) => p.id === id))
-    .filter((p): p is PortalProduct => !!p && p.status !== "planned");
+  const all = useArcade().games.filter((g) => g.era === era.key);
+  const shown = all.slice(0, 6);
 
   return (
     <section
@@ -217,9 +159,6 @@ function EraSection({ era }: { era: typeof ERAS[number] }) {
               <h2 className="text-3xl font-heading" style={{ color: era.accent, WebkitTextFillColor: "unset" }}>
                 {era.name}
               </h2>
-              <Badge className="border text-[10px] uppercase tracking-wide" style={{ borderColor: era.accentBorder, color: era.accent, background: `${era.accent}15` }}>
-                {era.key === "armada" ? "Play" : "Active"}
-              </Badge>
             </div>
             <p className="text-[hsl(45,15%,70%)] font-body leading-relaxed">
               {era.description}
@@ -227,116 +166,13 @@ function EraSection({ era }: { era: typeof ERAS[number] }) {
             {era.key === "warlords" && <WarlordsHeroCards />}
           </div>
           <div className="lg:w-3/5">
-            {eraProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {eraProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
-            ) : (
-              <div className="fantasy-panel p-8 text-center">
-                <era.icon className="w-10 h-10 mx-auto mb-3" style={{ color: era.accent }} />
-                <p className="text-[hsl(45,15%,70%)] font-body">Ships and fleet combat are being forged. Stay tuned for the Armada era launch.</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CompeteSection() {
-  const topGamesQuery = useQuery<TopGame[]>({
-    queryKey: ["/api/games/top"],
-    queryFn: () => fetchJSON<TopGame[]>("/api/games/top?limit=8&windowDays=30"),
-  });
-  const topPlayersQuery = useQuery<TopPlayer[]>({
-    queryKey: ["/api/leaderboards/global"],
-    queryFn: () => fetchJSON<TopPlayer[]>("/api/leaderboards/global?limit=5"),
-  });
-
-  return (
-    <section id="compete" className="relative py-16 border-t border-[hsl(43,60%,30%)]/20" style={{ background: "hsl(225,30%,7%)" }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <Badge className="mb-3 bg-[hsl(0,60%,55%)]/10 text-[hsl(0,70%,70%)] border border-[hsl(0,60%,55%)]/30">Compete</Badge>
-            <h2 className="text-3xl font-heading text-[hsl(45,30%,92%)]" style={{ WebkitTextFillColor: "unset" }}>Top games, top players, live from The ENGINE</h2>
-            <p className="text-[hsl(45,15%,60%)] mt-2 font-body max-w-3xl">
-              Leaderboards and PvP challenges are integrated into the portal. Jump into any game to set a personal best, or challenge another player for GBUX.
-            </p>
-          </div>
-          <div className="flex gap-2">
-            <Link href="/leaderboards">
-              <Button className="gilded-button">
-                <Trophy className="w-4 h-4 mr-2" /> Leaderboards
-              </Button>
-            </Link>
-            <Link href="/pvp">
-              <Button variant="outline" className="border-[hsl(43,60%,30%)] text-[hsl(45,30%,90%)]">
-                <Flame className="w-4 h-4 mr-2" /> PvP Hub
-              </Button>
-            </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-6">
-          <div className="fantasy-panel p-5">
-            <div className="flex items-center justify-between mb-4">
-              <div className="font-heading text-sm uppercase tracking-wider text-[hsl(43,85%,55%)]">Top Games (30d)</div>
-              <span className="text-xs text-[hsl(45,15%,60%)] font-body">by unique players</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {shown.map((game) => <ArcadeCard key={game.id} game={game} />)}
             </div>
-            {topGamesQuery.isLoading ? (
-              <div className="py-10 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-[hsl(43,85%,55%)]" /></div>
-            ) : !topGamesQuery.data?.length ? (
-              <p className="text-sm text-[hsl(45,15%,60%)] font-body">Once players start scoring, this board fills in automatically.</p>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                {topGamesQuery.data.slice(0, 8).map((game, idx) => (
-                  <Link key={game.id} href={`/play/${game.id}`}>
-                    <div className="fantasy-panel overflow-hidden hover:rune-glow transition cursor-pointer">
-                      <div className="aspect-[3/4] bg-[hsl(225,25%,12%)] relative">
-                        { React.createElement(GameCover, { src: game.thumbnailUrl, alt: game.title, className: "absolute inset-0 w-full h-full object-cover" }) }
-                        <div className="absolute top-1 left-1 w-6 h-6 rounded-full bg-[hsl(43,85%,55%)] text-[hsl(225,30%,8%)] font-heading text-xs flex items-center justify-center">
-                          {idx + 1}
-                        </div>
-                      </div>
-                      <div className="p-2">
-                        <div className="text-xs font-heading truncate">{game.title}</div>
-                        <div className="text-[10px] text-[hsl(45,15%,60%)] font-body">{game.playerCount} players</div>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="fantasy-panel p-5">
-            <div className="flex items-center justify-between mb-4">
-              <div className="font-heading text-sm uppercase tracking-wider text-[hsl(43,85%,55%)]">Top Players</div>
-              <Crown className="w-4 h-4 text-[hsl(43,85%,55%)]" />
-            </div>
-            {topPlayersQuery.isLoading ? (
-              <Loader2 className="w-5 h-5 animate-spin text-[hsl(43,85%,55%)]" />
-            ) : !topPlayersQuery.data?.length ? (
-              <p className="text-sm text-[hsl(45,15%,60%)] font-body">No scores logged yet. Be the first on the board.</p>
-            ) : (
-              <ol className="space-y-2">
-                {topPlayersQuery.data.map((p, idx) => (
-                  <li key={p.userId} className="flex items-center gap-3 p-2 rounded border border-[hsl(43,60%,30%)]/20">
-                    <div className="w-7 h-7 rounded-full bg-[hsl(225,25%,14%)] text-[hsl(43,85%,55%)] font-heading text-xs flex items-center justify-center">
-                      {idx + 1}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="text-sm font-medium truncate">{p.displayName || p.username}</div>
-                      <div className="text-xs text-[hsl(45,15%,60%)] font-body">{p.personalBests} PBs · {p.globalRecords} WRs</div>
-                    </div>
-                    <div className="font-heading text-sm gold-text">{p.totalScore.toLocaleString()}</div>
-                  </li>
-                ))}
-              </ol>
+            {all.length > shown.length && (
+              <Link href={`/games?era=${era.key}`} className="inline-block mt-5 text-sm text-[hsl(43,85%,55%)] hover:underline font-body">
+                See all {all.length} {era.name} games
+              </Link>
             )}
           </div>
         </div>
@@ -369,7 +205,7 @@ export default function Home() {
               <h1 className="text-3xl md:text-5xl font-heading" style={{ WebkitTextFillColor: "unset" }}>
                 <span className="gold-text">Grudge Studio</span>
               </h1>
-              <p className="text-sm text-[hsl(45,15%,60%)] font-body mt-1">Three eras. One portal. Choose your war.</p>
+              <p className="text-sm text-[hsl(45,15%,60%)] font-body mt-1">Four eras. One account. Free in your browser.</p>
             </div>
           </div>
 
@@ -393,9 +229,6 @@ export default function Home() {
       <Swords className="w-4 h-4 mr-2" /> Play Spawn Warlords
         < ExternalLink className = "w-3.5 h-3.5 ml-1.5 opacity-70" />
           </Button>
-  </a>
-  <a href={OLD_LAUNCHER} target="_blank" rel="noopener noreferrer" className="text-xs text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] font-body">
-    Older launcher
   </a>
   <Link href="/games">
               <Button variant="outline" className="border-[hsl(43,60%,30%)] text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,16%)]">
@@ -452,9 +285,9 @@ onClick={() => openAuth({ initialTab: 'signin', reason: 'Sign in to access all G
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
             {[
-              { label: "Products", value: portalStats.totalProducts.toString(), icon: Layers3 },
+              { label: "Games", value: String(useArcade().games.length), icon: Gamepad },
               { label: "Live", value: portalStats.live.toString(), icon: Sparkles },
-              { label: "Eras", value: "3", icon: Swords },
+              { label: "Eras", value: "4", icon: Swords },
               { label: "Multiplayer", value: portalStats.multiplayer.toString(), icon: Flame },
               { label: "Auth-linked", value: portalStats.authRequired.toString(), icon: LayoutDashboard },
             ].map((stat) => (
@@ -474,8 +307,6 @@ onClick={() => openAuth({ initialTab: 'signin', reason: 'Sign in to access all G
       {ERAS.map((era) => (
         <EraSection key={era.key} era={era} />
       ))}
-
-      <CompeteSection />
 
       {/* Featured / all products */}
       <section id="products" className="relative py-16 border-t border-[hsl(43,60%,30%)]/20">
@@ -539,22 +370,6 @@ onClick={() => openAuth({ initialTab: 'signin', reason: 'Sign in to access all G
                 </a>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-12 border-t border-[hsl(43,60%,30%)]/20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="fantasy-panel p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-              <div className="text-sm font-heading text-[hsl(45,15%,70%)] uppercase tracking-wider">Retro Library</div>
-              <p className="text-xs text-[hsl(45,15%,50%)] font-body mt-1">894 verified classic games still available inside the portal.</p>
-            </div>
-            <Link href="/games">
-              <Button size="sm" variant="outline" className="border-[hsl(43,60%,30%)] text-[hsl(45,30%,90%)] whitespace-nowrap">
-                <Library className="w-4 h-4 mr-1" /> Enter Library
-              </Button>
-            </Link>
           </div>
         </div>
       </section>
