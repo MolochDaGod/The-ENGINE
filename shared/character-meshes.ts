@@ -33,11 +33,11 @@ export function portraitGlbUrl(race: RaceId): string {
 }
 
 export function raceIconUrl(race: RaceId): string {
-  return `${ICONS}/races/${race}.png`;
+  return `/assets/races/${race}.webp`;
 }
 
 export function classIconUrl(classId: string): string {
-  return `${ICONS}/classes/${classId}.png`;
+  return `/assets/classes/${classId}.webp`;
 }
 
 type Role =

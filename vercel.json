@@ -167,6 +167,10 @@
   ],
   "rewrites": [
     {
+      "source": "/assets/:dir(games|store|carousel|pvp)/:name.:ext(png|jpg|jpeg)",
+      "destination": "/assets/:dir/:name.webp"
+    },
+    {
       "source": "/gst",
       "destination": "https://grudge-studio-tool.vercel.app/gst"
     },

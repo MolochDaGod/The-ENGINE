@@ -137,10 +137,10 @@ export const BAKED_ANIM_BASE = {
  * these PNGs live in client/public (not the R2 game/GLB CDN).
  */
 export const AVERNUS_ART = {
-  card: '/assets/games/game_avernus_arena.png',
+  card: '/assets/games/game_avernus_arena.webp',
   emblem: '/grudge-logo.png',
   /** Fallback if primary card is missing in an old deploy */
-  cardFallback: '/assets/games/game_avernus_3d.png',
+  cardFallback: '/assets/games/game_avernus_3d.webp',
 };
 
 /** Fleet roster entries (controller / API config). */

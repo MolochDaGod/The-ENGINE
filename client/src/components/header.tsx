@@ -3,7 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Anchor, ChevronRight, Cloud, ExternalLink, Flame, Gamepad, Home, Layers3, Library, LogIn, LogOut, Menu, MessageSquare, Rocket, Shield, Sparkles, Swords, Trophy, UserCircle, Wrench, X } from "lucide-react";
-import grudgeLogo from "@assets/uXpJmRe_1773828784729.png";
+import grudgeLogo from "@assets/grudge-logo.webp";
 import { useAuth } from "@/components/auth-provider";
 import { useAuthModal } from "@/components/auth-modal";
 import { useGrudgePanel } from "@/components/grudge-panel";

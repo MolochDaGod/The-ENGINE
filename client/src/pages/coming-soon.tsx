@@ -6,15 +6,15 @@ import { PORTAL_PRODUCTS, type PortalProduct } from "@/data/portalProducts";
 import Footer from "@/components/footer";
 
 const ERA_BG: Record<string, string> = {
-  warlords: "/assets/store/dark_fantasy_scenes.png",
-  nexus: "/assets/store/mmo_development.png",
-  armada: "/assets/store/scifi_environment.png",
+  warlords: "/assets/store/dark_fantasy_scenes.webp",
+  nexus: "/assets/store/mmo_development.webp",
+  armada: "/assets/store/scifi_environment.webp",
 };
 
 const ERA_ACCENT: Record<string, { color: string; border: string; bg: string }> = {
-  warlords: { color: "hsl(43,85%,55%)", border: "hsl(43,60%,30%)", bg: "/assets/store/dark_fantasy_scenes.png" },
-  nexus: { color: "hsl(0,70%,55%)", border: "hsl(0,60%,35%)", bg: "/assets/store/mmo_development.png" },
-  armada: { color: "hsl(200,70%,55%)", border: "hsl(200,60%,30%)", bg: "/assets/store/scifi_environment.png" },
+  warlords: { color: "hsl(43,85%,55%)", border: "hsl(43,60%,30%)", bg: "/assets/store/dark_fantasy_scenes.webp" },
+  nexus: { color: "hsl(0,70%,55%)", border: "hsl(0,60%,35%)", bg: "/assets/store/mmo_development.webp" },
+  armada: { color: "hsl(200,70%,55%)", border: "hsl(200,60%,30%)", bg: "/assets/store/scifi_environment.webp" },
 };
 
 const ARMADA_IDS = new Set(["starway-gruda", "rts-star-armada", "mech-armada", "star-rts", "survival-game"]);
