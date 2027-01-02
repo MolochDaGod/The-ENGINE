@@ -1,5 +1,4 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, type LucideIcon } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export interface EraCarouselItem {
@@ -40,7 +39,6 @@ export function EraCarousel({ eras, activeKey, setActiveKey }: EraCarouselProps)
           <div className="flex items-center gap-3 mb-2 flex-wrap">
             <Icon className="w-6 h-6" style={{ color: era.accent }} />
             <h3 className="text-2xl sm:text-3xl font-heading tracking-wide" style={{ color: era.accent, WebkitTextFillColor: "unset" }}>{era.name}</h3>
-            <Badge className="border text-[10px] uppercase tracking-wide" style={{ borderColor: era.accentBorder, color: era.accent, background: `${era.accent}15` }}>{era.key === "armada" ? "Coming Soon" : "Active"}</Badge>
             <span className="text-xs text-[hsl(45,15%,70%)] font-body ml-1">{era.tagline}</span>
           </div>
           <p className="text-sm text-[hsl(45,15%,80%)] font-body max-w-2xl leading-relaxed">{era.description}</p>

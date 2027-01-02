@@ -1,0 +1,633 @@
+{
+ "about": "Every Grudge Studio game on Spawn. Use worldId to tell games apart: names and addresses can change.",
+ "site": "https://games.grudge-studio.com",
+ "eras": {
+  "warlords": {
+   "name": "Warlords",
+   "about": "Medieval and fantasy"
+  },
+  "nexus": {
+   "name": "Nexus",
+   "about": "Today up to the year 2200"
+  },
+  "voxel": {
+   "name": "Voxel",
+   "about": "Worlds to build and script"
+  },
+  "armada": {
+   "name": "Armada",
+   "about": "Deep space and deep fantasy"
+  }
+ },
+ "games": [
+  {
+   "id": "1-spawn-survival",
+   "name": "1 Spawn - Survival",
+   "short": "One life every 24 hours. Turn the ship you crashed into your getaway car.",
+   "era": "nexus",
+   "genre": [
+    "MMO",
+    "Action",
+    "RPG"
+   ],
+   "owner": "doperbud",
+   "address": "@doperbud/1-spawn-survival",
+   "appId": "3e54a848-3505-45d3-9308-bc5f5a80f08d",
+   "worldId": "4e6ce53c-d7f0-4838-be89-008fb97b3d74",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/1-spawn-survival.jpg",
+   "play": "https://games.grudge-studio.com/1-spawn-survival",
+   "spawn": "https://www.spawn.co/@doperbud/1-spawn-survival"
+  },
+  {
+   "id": "armada",
+   "name": "Armada",
+   "short": "Ferrum Prime is dying.",
+   "era": "armada",
+   "genre": [
+    "MMO",
+    "Action",
+    "RPG"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/armada",
+   "appId": "5a8dae79-3609-4c0b-b757-737367bcab3e",
+   "worldId": "6b997b44-ca10-42e7-9062-bce1bb84d86e",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/armada.jpg",
+   "play": "https://games.grudge-studio.com/armada",
+   "spawn": "https://www.spawn.co/@racalvin/armada"
+  },
+  {
+   "id": "betta-warlords-abyssia",
+   "name": "Betta Warlords: Abyssia",
+   "short": "Swim your betta through the drowned kingdom, build your warlord, and face the maddened Gorgon Sirens with friends.",
+   "era": "warlords",
+   "genre": [
+    "MMO",
+    "Action",
+    "RPG"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/betta-warlords-abyssia",
+   "appId": "4dc5ac6f-975b-4461-b551-d6557f82c4b3",
+   "worldId": "3105ced0-4dcd-47d8-abc2-3e587a6a43ab",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/betta-warlords-abyssia.jpg",
+   "play": "https://games.grudge-studio.com/betta-warlords-abyssia",
+   "spawn": "https://www.spawn.co/@racalvin/betta-warlords-abyssia"
+  },
+  {
+   "id": "budb-solver",
+   "name": "BUDB SOLVER",
+   "short": "Play a free PLO river. See what your decision costs in big blinds, then solve your own Omaha or hold’em spots.",
+   "era": "nexus",
+   "genre": [
+    "Tools",
+    "Strategy"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/budb-solver",
+   "appId": "73d5da3c-761a-40a1-9b73-3992de49237f",
+   "worldId": "e6726eaa-84cc-4822-969c-7e05f9d9fcdc",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/budb-solver.jpg",
+   "play": "https://games.grudge-studio.com/budb-solver",
+   "spawn": "https://www.spawn.co/@racalvin/budb-solver"
+  },
+  {
+   "id": "grudge-table-top-games",
+   "name": "G.T.T.G: Grudge Table Top Games",
+   "short": "Four Crusaders. Three ogres. Your move.",
+   "era": "warlords",
+   "genre": [
+    "Strategy",
+    "Tactics",
+    "RPG"
+   ],
+   "owner": "doperbud",
+   "address": "@doperbud/g-t-t-g-grudge-table-top-games",
+   "appId": "c8f6fcc7-e1e5-4b36-b207-12a7dc966474",
+   "worldId": "0fecf87f-b0b6-4190-a5d6-7b02be31b424",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-table-top-games.jpg",
+   "play": "https://games.grudge-studio.com/grudge-table-top-games",
+   "spawn": "https://www.spawn.co/@doperbud/g-t-t-g-grudge-table-top-games"
+  },
+  {
+   "id": "grudge-boarders",
+   "name": "Grudge Boarders",
+   "short": "Ten peaks. Ten bosses. Can you steal gold in 2,000 meters?",
+   "era": "nexus",
+   "genre": [
+    "Sports",
+    "Racer"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/grudge-boarders",
+   "appId": "cfbe9981-86c5-49b9-9c8c-eb01ab5192de",
+   "worldId": "ef307a7e-4dbb-4f14-a884-bd274f5b72df",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-boarders.jpg",
+   "play": "https://games.grudge-studio.com/grudge-boarders",
+   "spawn": "https://www.spawn.co/@racalvin/grudge-boarders"
+  },
+  {
+   "id": "grudge-game-box-ggb",
+   "name": "Grudge Game Box - GGB",
+   "short": "The Grudge Game Box: a war room, a game store with a parking lot to drive, and every Grudge mode inside: RTS Skirmish, Tower Wars, Field Battle, Lanes, Arena, Board and more.",
+   "era": "voxel",
+   "genre": [
+    "Strategy",
+    "RPG",
+    "Tower Defense",
+    "MOBA"
+   ],
+   "owner": "survival",
+   "address": "@survival/grudge-game-box-ggb",
+   "appId": "6ac4ca44-c83d-4cd2-982d-7cc667b9b0a1",
+   "worldId": "e9c3dd60-3c71-45a4-a1f1-d200c5d5c763",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-game-box-ggb.jpg",
+   "play": "https://games.grudge-studio.com/grudge-game-box-ggb",
+   "spawn": "https://www.spawn.co/@survival/grudge-game-box-ggb"
+  },
+  {
+   "id": "grudge-links",
+   "name": "Grudge Links",
+   "short": "Golf where your 8 Grudge stats swing the club: match play, skins, a new course every round.",
+   "era": "nexus",
+   "genre": [
+    "Sports",
+    "RPG"
+   ],
+   "owner": "survival",
+   "address": "@survival/grudge-links",
+   "appId": "0eab05fa-f4ba-4678-bd2d-ca7b9c9b5503",
+   "worldId": "6377c9c1-e86c-4ca2-8176-2c91cee1bb96",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-links.jpg",
+   "play": "https://games.grudge-studio.com/grudge-links",
+   "spawn": "https://www.spawn.co/@survival/grudge-links"
+  },
+  {
+   "id": "grudge-links-7",
+   "name": "Grudge Links 7",
+   "short": "An open-world golf course where you play as yourself.",
+   "era": "nexus",
+   "genre": [
+    "Sports",
+    "RPG",
+    "Sandbox",
+    "Social"
+   ],
+   "owner": "doperbud",
+   "address": "@doperbud/grudge-links-7",
+   "appId": "268da2ff-5433-4b0a-bb39-9e8f6a3cac3f",
+   "worldId": "96f635b2-40bc-44f4-9223-cabd529c39e0",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-links-7.jpg",
+   "play": "https://games.grudge-studio.com/grudge-links-7",
+   "spawn": "https://www.spawn.co/@doperbud/grudge-links-7"
+  },
+  {
+   "id": "grudge-lock",
+   "name": "Grudge Lock",
+   "short": "Hold a dead dusk town against raider crews. 30 guns, 30 attachments, lean, peek, slide.",
+   "era": "nexus",
+   "genre": [
+    "Shooter",
+    "Survival"
+   ],
+   "owner": "survival",
+   "address": "@survival/grudge-lock",
+   "appId": "1ccd7326-243b-429c-8422-80e328a4373e",
+   "worldId": "60cf4ba0-7809-4cb8-89d9-d29b86447255",
+   "adult": true,
+   "picture": "https://games.grudge-studio.com/grudge-lock.jpg",
+   "play": "https://games.grudge-studio.com/grudge-lock",
+   "spawn": "https://www.spawn.co/@survival/grudge-lock"
+  },
+  {
+   "id": "grudge-lords",
+   "name": "Grudge Lords",
+   "short": "Break your chains, survive the wreck and pull your first ally from the surf.",
+   "era": "warlords",
+   "genre": [
+    "RPG",
+    "Open World",
+    "Adventure",
+    "MMO"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/grudge-lords",
+   "appId": "88ee41ca-909c-4adf-a1e9-0a5af3505ce6",
+   "worldId": "265ae0c1-6445-4fd0-807e-58e763734c25",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-lords.jpg",
+   "play": "https://games.grudge-studio.com/grudge-lords",
+   "spawn": "https://www.spawn.co/@racalvin/grudge-lords"
+  },
+  {
+   "id": "grudge-rush",
+   "name": "Grudge Rush",
+   "short": "The dragon is about to strike. Set a trap, or spend your last energy to unleash a free finisher?",
+   "era": "nexus",
+   "genre": [
+    "Deckbuilder",
+    "RPG",
+    "Tactics",
+    "Roguelite"
+   ],
+   "owner": "survival",
+   "address": "@survival/grudge-rush",
+   "appId": "8868b43e-c3f9-47de-a950-370025a5c5a7",
+   "worldId": "a87b98fb-dcb4-463e-8b70-8b2704238f38",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-rush.jpg",
+   "play": "https://games.grudge-studio.com/grudge-rush",
+   "spawn": "https://www.spawn.co/@survival/grudge-rush"
+  },
+  {
+   "id": "grudge-warlords",
+   "name": "Grudge Warlords",
+   "short": "Village-building and defense RTS with third-person combat, trained crews, and island adventures across the River of Life.",
+   "era": "warlords",
+   "genre": [
+    "Strategy",
+    "RPG",
+    "Adventure",
+    "MMO"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/grudge-warlords",
+   "appId": "a27d3ad2-42e3-425b-99c9-a5b78059342a",
+   "worldId": "591fc04c-b7fc-4d47-a1bb-040de3321d27",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-warlords.jpg",
+   "play": "https://games.grudge-studio.com/grudge-warlords",
+   "spawn": "https://www.spawn.co/@racalvin/grudge-warlords"
+  },
+  {
+   "id": "grudge-warlords-bonefield",
+   "name": "Grudge Warlords: Bonefield",
+   "short": "Top-down ARPG: pick a race and class, clear the skeleton camps, break the Sand Tyrant, sail to Sunreach.",
+   "era": "warlords",
+   "genre": [
+    "Action",
+    "RPG",
+    "Adventure"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/grudge-warlords-bonefield",
+   "appId": "baceac85-0466-4f12-849c-a642b2c09677",
+   "worldId": "c73c47af-1977-4681-92ca-d678878bbf03",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudge-warlords-bonefield.jpg",
+   "play": "https://games.grudge-studio.com/grudge-warlords-bonefield",
+   "spawn": "https://www.spawn.co/@racalvin/grudge-warlords-bonefield"
+  },
+  {
+   "id": "grudges-doperbud",
+   "name": "Grudges",
+   "short": "A rescue crew pulls your frozen escape pod aboard a station above poisoned Earth.",
+   "era": "nexus",
+   "genre": [
+    "Open World",
+    "Shooter",
+    "Extraction",
+    "RPG"
+   ],
+   "owner": "doperbud",
+   "address": "@doperbud/grudges",
+   "appId": "61dd7e53-747d-45ed-8767-b63b6f355f0f",
+   "worldId": "c0f8f67a-1348-463c-aa4a-4e94cb96ea0a",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudges-doperbud.jpg",
+   "play": "https://games.grudge-studio.com/grudges-doperbud",
+   "spawn": "https://www.spawn.co/@doperbud/grudges"
+  },
+  {
+   "id": "grudges",
+   "name": "Grudges",
+   "short": "Bind a grudge. Build a camp on poisoned Earth, recruit survivors, and hold against the Hollow Lords.",
+   "era": "voxel",
+   "genre": [
+    "Colony Sim",
+    "RPG",
+    "Shooter"
+   ],
+   "owner": "survival",
+   "address": "@survival/grudges",
+   "appId": "3e6fe5c4-3a5f-42ab-9e89-3e8fc230cc3d",
+   "worldId": "e51b543f-7c9f-488f-9d48-9bcde5cd9ee0",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/grudges.jpg",
+   "play": "https://games.grudge-studio.com/grudges",
+   "spawn": "https://www.spawn.co/@survival/grudges"
+  },
+  {
+   "id": "helix-the-infusion",
+   "name": "HELIX: The Infusion",
+   "short": "Four animal test subjects. One nightmare hunting them through a stormbound jungle lab.",
+   "era": "nexus",
+   "genre": [
+    "Horror",
+    "Survivors",
+    "Action",
+    "Stealth"
+   ],
+   "owner": "survival",
+   "address": "@survival/helix-the-infusion",
+   "appId": "e40c2a05-18e1-4a11-9151-69dc82a5141e",
+   "worldId": "67e9978c-8920-44ae-9be1-9ea2121aad84",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/helix-the-infusion.jpg",
+   "play": "https://games.grudge-studio.com/helix-the-infusion",
+   "spawn": "https://www.spawn.co/@survival/helix-the-infusion"
+  },
+  {
+   "id": "i-am-mmo",
+   "name": "I AM MMO",
+   "short": "A realm that lives without you. Factions feud, seasons turn, and every grudge is remembered.",
+   "era": "warlords",
+   "genre": [
+    "MMO",
+    "RPG",
+    "Strategy",
+    "Adventure"
+   ],
+   "owner": "survival",
+   "address": "@survival/i-am-mmo",
+   "appId": "37b1c18e-85be-44a9-a092-4635328cdfe2",
+   "worldId": "5e557724-f5ea-4512-931b-05261388784e",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/i-am-mmo.jpg",
+   "play": "https://games.grudge-studio.com/i-am-mmo",
+   "spawn": "https://www.spawn.co/@survival/i-am-mmo"
+  },
+  {
+   "id": "mass-producer",
+   "name": "Mass Producer",
+   "short": "Tap ore, build drills and smelters, ride the belts from ore to quantum cores and grow a neon factory to $10 billion.",
+   "era": "nexus",
+   "genre": [
+    "Idle",
+    "Automation",
+    "Sim"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/mass-producer",
+   "appId": "fdaff9f3-9d7c-4976-a2d1-b4578f019a1d",
+   "worldId": "8e3899d7-01b0-4104-9270-f58704e79105",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/mass-producer.jpg",
+   "play": "https://games.grudge-studio.com/mass-producer",
+   "spawn": "https://www.spawn.co/@racalvin/mass-producer"
+  },
+  {
+   "id": "new-game",
+   "name": "New Game",
+   "short": "Fall to a scarred world as a Gould Soul, forge up to four Warlords from six races, and march them into sieges and open-field battles against the Ash host.",
+   "era": "warlords",
+   "genre": [
+    "MMO",
+    "Action",
+    "RPG"
+   ],
+   "owner": "molochdadev",
+   "address": "@molochdadev/game-2",
+   "appId": "3ad03790-3baf-4690-81e3-b699ab427008",
+   "worldId": "51daf9f8-cbf6-4935-ab75-6138c3767b6d",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/new-game.jpg",
+   "play": "https://games.grudge-studio.com/new-game",
+   "spawn": "https://www.spawn.co/@molochdadev/game-2"
+  },
+  {
+   "id": "nexus-nemesis-season-1-2",
+   "name": "Nexus Nemesis: Season 1",
+   "short": "Build your twenty-card deck and take a seat at the Nexus table.",
+   "era": "nexus",
+   "genre": [
+    "Deckbuilder",
+    "Strategy"
+   ],
+   "owner": "survival",
+   "address": "@survival/nexus-nemesis-season-1-2",
+   "appId": "b3019635-c6f1-42b7-914e-7ca263d1ccf0",
+   "worldId": "d5cfccfd-cfd6-49df-8d9a-e1c5c61a02c2",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/nexus-nemesis-season-1-2.jpg",
+   "play": "https://games.grudge-studio.com/nexus-nemesis-season-1-2",
+   "spawn": "https://www.spawn.co/@survival/nexus-nemesis-season-1-2"
+  },
+  {
+   "id": "nexus-nemesis-season-1",
+   "name": "Nexus Nemesis: Season 1",
+   "short": "The Nexus Nemesis TCG brought to life: 102 canon cards, a gold-mosaic duel arena, booster shop, deck forge and an eight-foe PvE ladder.",
+   "era": "nexus",
+   "genre": [
+    "Deckbuilder",
+    "Strategy"
+   ],
+   "owner": "survival",
+   "address": "@survival/nexus-nemesis-season-1",
+   "appId": "cee9f535-4f05-48c1-bd4a-31e438df3484",
+   "worldId": "f2c48349-5890-4a2b-a3fa-c411c4c5d2a2",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/nexus-nemesis-season-1.jpg",
+   "play": "https://games.grudge-studio.com/nexus-nemesis-season-1",
+   "spawn": "https://www.spawn.co/@survival/nexus-nemesis-season-1"
+  },
+  {
+   "id": "pirate-king-cloud-tide",
+   "name": "Pirate King: Cloud Tide",
+   "short": "Become the Pirate King, call the cloud tide, and fell the leviathan with your dragon crew.",
+   "era": "nexus",
+   "genre": [
+    "Action",
+    "RPG",
+    "MMO"
+   ],
+   "owner": "survival",
+   "address": "@survival/pirate-king-cloud-tide",
+   "appId": "055005cb-62b4-4b01-b65c-0b8e4ff0a21f",
+   "worldId": "ab86ccfc-2ab4-44f3-b4cf-cac99dcac3bd",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/pirate-king-cloud-tide.jpg",
+   "play": "https://games.grudge-studio.com/pirate-king-cloud-tide",
+   "spawn": "https://www.spawn.co/@survival/pirate-king-cloud-tide"
+  },
+  {
+   "id": "pre",
+   "name": "Pre",
+   "short": "Your shell cracks. Something in the ferns cracks back.",
+   "era": "armada",
+   "genre": [
+    "Open World",
+    "Adventure",
+    "RPG",
+    "Sim"
+   ],
+   "owner": "survival",
+   "address": "@survival/pre",
+   "appId": "26609814-560c-44dd-a819-32ebb108ca87",
+   "worldId": "9b9f1410-1299-44f5-8b52-fc7a5fd57887",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/pre.jpg",
+   "play": "https://games.grudge-studio.com/pre",
+   "spawn": "https://www.spawn.co/@survival/pre"
+  },
+  {
+   "id": "reality-ink",
+   "name": "Reality Ink",
+   "short": "Storm-ring platform fighting: triple jumps, ki blasts, force breaks and three boss waves.",
+   "era": "nexus",
+   "genre": [
+    "Action",
+    "Platformer"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/reality-ink",
+   "appId": "2bc5acc4-c776-4cff-84fe-36a60364f9ba",
+   "worldId": "f5a43e85-1577-4fe9-8a60-5d056a4a73bd",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/reality-ink.jpg",
+   "play": "https://games.grudge-studio.com/reality-ink",
+   "spawn": "https://www.spawn.co/@racalvin/reality-ink"
+  },
+  {
+   "id": "sablebright",
+   "name": "Sablebright",
+   "short": "Make yourself once. Spare who you can. The party is everyone you didn't hurt.",
+   "era": "warlords",
+   "genre": [
+    "RPG",
+    "Adventure",
+    "Bullet Heaven"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/sablebright",
+   "appId": "3ecd6b03-37dc-4813-ab49-1c9cf342d3eb",
+   "worldId": "f2e78c40-42a5-4352-b008-598c3b1f7373",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/sablebright.jpg",
+   "play": "https://games.grudge-studio.com/sablebright",
+   "spawn": "https://www.spawn.co/@racalvin/sablebright"
+  },
+  {
+   "id": "smash-game-bellfall",
+   "name": "Smash Game: Bellfall",
+   "short": "Bellfall • Three stocks. Four courts. Knock your rivals over the edge or send them flying into the great bell.",
+   "era": "warlords",
+   "genre": [
+    "Arena Brawler",
+    "Action",
+    "Tools"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/smash-game-bellfall",
+   "appId": "a4e2921c-caef-45f0-8517-224c2621d488",
+   "worldId": "c38b9916-ba19-4ead-801a-9452adea9b70",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/smash-game-bellfall.jpg",
+   "play": "https://games.grudge-studio.com/smash-game-bellfall",
+   "spawn": "https://www.spawn.co/@racalvin/smash-game-bellfall"
+  },
+  {
+   "id": "spawn-poker",
+   "name": "Spawn Poker",
+   "short": "Spawn 7 players still come to 6.",
+   "era": "nexus",
+   "genre": [
+    "Social",
+    "Sim"
+   ],
+   "owner": "survival",
+   "address": "@survival/spawn-poker",
+   "appId": "6b10a8aa-264f-4f32-896a-e22f1f39a344",
+   "worldId": "26a956c8-bb30-4608-8b8b-faadb9b9e5f0",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/spawn-poker.jpg",
+   "play": "https://games.grudge-studio.com/spawn-poker",
+   "spawn": "https://www.spawn.co/@survival/spawn-poker"
+  },
+  {
+   "id": "spawn-skate",
+   "name": "SPAWN SKATE",
+   "short": "Drop into Lot One on your board.",
+   "era": "nexus",
+   "genre": [
+    "Sports",
+    "Sandbox",
+    "Social"
+   ],
+   "owner": "survival",
+   "address": "@survival/spawn-skate",
+   "appId": "38d42f62-675b-402b-977d-44552466f05e",
+   "worldId": "aa7ac61f-2873-4c75-b3d6-71f22f221c8e",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/spawn-skate.jpg",
+   "play": "https://games.grudge-studio.com/spawn-skate",
+   "spawn": "https://www.spawn.co/@survival/spawn-skate"
+  },
+  {
+   "id": "terrain-grudges",
+   "name": "Terrain Grudges",
+   "short": "Terrain Grudges, Modular Beef: a Spawn 7 world of kilometers of ground.",
+   "era": "voxel",
+   "genre": [
+    "Sandbox",
+    "Adventure",
+    "RPG",
+    "Survivors"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/terrain-grudges",
+   "appId": "8a9a83eb-9bec-4f0c-b7a9-0fc90aaa1ad1",
+   "worldId": "6a19c98c-d68e-40c9-95aa-52393ce486ce",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/terrain-grudges.jpg",
+   "play": "https://games.grudge-studio.com/terrain-grudges",
+   "spawn": "https://www.spawn.co/@racalvin/terrain-grudges"
+  },
+  {
+   "id": "thc-da-streetz",
+   "name": "THC da Streetz",
+   "short": "Pick your crew, grow and hustle, race and fight for every corner of HomeTown's four islands with your friends.",
+   "era": "nexus",
+   "genre": [
+    "Sandbox",
+    "Action",
+    "Racer"
+   ],
+   "owner": "racalvin",
+   "address": "@racalvin/thc-da-streetz",
+   "appId": "8b5ed5cc-316a-4d09-9297-c6bb6b4bcb93",
+   "worldId": "0f1e3d44-6e80-436c-a17f-a253f9b705b7",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/thc-da-streetz.jpg",
+   "play": "https://games.grudge-studio.com/thc-da-streetz",
+   "spawn": "https://www.spawn.co/@racalvin/thc-da-streetz"
+  },
+  {
+   "id": "warfield-grudge",
+   "name": "Warfield Grudge",
+   "short": "Lead your army on the ground, rise with Z to command it. Open-field battles, PvP and PvE.",
+   "era": "warlords",
+   "genre": [
+    "Strategy",
+    "Tactics"
+   ],
+   "owner": "doperbud",
+   "address": "@doperbud/warfield-grudge",
+   "appId": "b826a036-ca76-4f63-bdab-2fe215f29f0c",
+   "worldId": "25eee7d7-ebcb-4d67-9976-5a5371eb5020",
+   "adult": false,
+   "picture": "https://games.grudge-studio.com/warfield-grudge.jpg",
+   "play": "https://games.grudge-studio.com/warfield-grudge",
+   "spawn": "https://www.spawn.co/@doperbud/warfield-grudge"
+  }
+ ]
+}

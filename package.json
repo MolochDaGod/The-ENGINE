@@ -10,6 +10,7 @@
     "dev:db:push": "cross-env NODE_ENV=development drizzle-kit push",
     "build": "cross-env NODE_ENV=production vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "build:client": "node scripts/copy-catalog.mjs && cross-env NODE_ENV=production vite build",
+    "games:refresh": "node scripts/refresh-arcade-games.mjs",
     "build:server": "esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
     "start": "cross-env NODE_ENV=production node dist/index.js",
     "check": "tsc",

@@ -1,300 +1,63 @@
-import { useState, useMemo } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { useLocation } from "wouter";
+import { useMemo, useState } from "react";
+import { ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Loader2, Search, Gamepad, Download, Star, Play, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
-import { queryClient, apiRequest } from "@/lib/queryClient";
-import type { Game, GamePlatform } from "@shared/schema";
-import libraryBg from "@assets/HRuOcD2_1773841538318.png";
-import { GameCover } from "@/components/game-cover";
-import { loadRetroCatalog } from "@/lib/retro-catalog";
+import { ArcadeCard } from "@/components/arcade-card";
+import { useArcade, type ArcadeEra } from "@/data/arcade";
 
-const PLATFORM_PAGES: Record<string, string> = {
-  nes: "https://rec0ded88.com/play-nes-games/",
-  snes: "https://rec0ded88.com/play-snes-games/",
-  genesis: "https://rec0ded88.com/play-sega-genesis-games/",
-  n64: "https://rec0ded88.com/play-nintendo-64-games/",
-  neogeo: "https://rec0ded88.com/play-neo-geo-games/",
-  playstation: "https://rec0ded88.com/play-playstation-games/",
-  gameboy: "https://rec0ded88.com/play-nintendo-game-boy-games/",
-  gba: "https://rec0ded88.com/play-nintendo-game-boy-advance-games/",
-  nds: "https://rec0ded88.com/play-nintendo-ds-games/",
-};
-
-const GAMES_PER_PAGE = 24;
-
-const PLATFORM_COLORS: Record<string, { bg: string; accent: string }> = {
-  nes: { bg: 'linear-gradient(135deg, hsl(0,60%,20%), hsl(0,50%,12%))', accent: 'hsl(0,70%,55%)' },
-  snes: { bg: 'linear-gradient(135deg, hsl(270,50%,22%), hsl(270,40%,12%))', accent: 'hsl(270,60%,60%)' },
-  genesis: { bg: 'linear-gradient(135deg, hsl(220,60%,20%), hsl(220,50%,10%))', accent: 'hsl(220,70%,55%)' },
-  n64: { bg: 'linear-gradient(135deg, hsl(120,45%,18%), hsl(120,40%,10%))', accent: 'hsl(120,55%,50%)' },
-  neogeo: { bg: 'linear-gradient(135deg, hsl(45,60%,22%), hsl(45,50%,12%))', accent: 'hsl(45,70%,55%)' },
-  playstation: { bg: 'linear-gradient(135deg, hsl(210,50%,22%), hsl(210,45%,12%))', accent: 'hsl(210,60%,55%)' },
-  gameboy: { bg: 'linear-gradient(135deg, hsl(80,40%,22%), hsl(80,35%,12%))', accent: 'hsl(80,50%,55%)' },
-  gba: { bg: 'linear-gradient(135deg, hsl(190,50%,20%), hsl(190,45%,10%))', accent: 'hsl(190,60%,50%)' },
-  nds: { bg: 'linear-gradient(135deg, hsl(330,50%,22%), hsl(330,40%,12%))', accent: 'hsl(330,60%,55%)' },
-};
-
+/** Every Grudge Studio game, from the arcade's own list. */
 export default function GameLibrary() {
-  const [location, setLocation] = useLocation();
-  const urlParams = new URLSearchParams(location.split("?")[1] || "");
-  const initialPlatform = urlParams.get("platform");
-  const initialQuery = urlParams.get("q") || "";
-  const [selectedPlatform, setSelectedPlatform] = useState<string | null>(initialPlatform);
-  const [searchQuery, setSearchQuery] = useState(initialQuery);
-  const [letterFilter, setLetterFilter] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const { data: platforms = [], isLoading: platformsLoading } = useQuery<GamePlatform[]>({
-    queryKey: ["/api/platforms"],
+  const { games, eras } = useArcade();
+  const [era, setEra] = useState<ArcadeEra | "">(() => {
+    const e = new URLSearchParams(window.location.search).get("era") ?? "";
+    return e in eras ? (e as ArcadeEra) : "";
   });
+  const [find, setFind] = useState("");
 
-  const { data: allGames = [], isLoading: gamesLoading } = useQuery<Game[]>({
-    queryKey: ["/catalog/games"],
-    queryFn: loadRetroCatalog,
-    staleTime: 1000 * 60 * 60,
-  });
+  const shown = useMemo(() => {
+    const q = find.trim().toLowerCase();
+    return games.filter((g) => (!era || g.era === era) && (!q || `${g.name} ${g.short} ${g.genre.join(" ")} ${g.owner}`.toLowerCase().includes(q)));
+  }, [games, era, find]);
 
-  const filteredGames = useMemo(() => {
-    let list = allGames;
-    if (selectedPlatform) {
-      list = list.filter((g) => g.platform === selectedPlatform);
-    }
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter((g) => g.title.toLowerCase().includes(q));
-    }
-    if (letterFilter) {
-      list = list.filter((g) => {
-        if (letterFilter === "#") return /^[^a-zA-Z]/.test(g.title);
-        return g.title.toUpperCase().startsWith(letterFilter);
-      });
-    }
-    return list;
-  }, [allGames, selectedPlatform, searchQuery, letterFilter]);
-
-  const scrapeMutation = useMutation({
-    mutationFn: async (platform: string) => {
-      const platformUrl = PLATFORM_PAGES[platform];
-      if (!platformUrl) throw new Error("No source URL for platform");
-      return apiRequest("POST", "/api/scrape/games", { platformUrl, platform });
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/games"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/platforms"] });
-    },
-  });
-
-  const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#".split("");
-
-  const totalPages = Math.max(1, Math.ceil(filteredGames.length / GAMES_PER_PAGE));
-  const safePage = Math.min(currentPage, totalPages);
-  const startIdx = (safePage - 1) * GAMES_PER_PAGE;
-  const paginatedGames = filteredGames.slice(startIdx, startIdx + GAMES_PER_PAGE);
-
-  const goToPage = (page: number) => {
-    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const handlePlatformChange = (slug: string | null) => {
-    setSelectedPlatform(slug);
-    setLetterFilter(null);
-    setCurrentPage(1);
-  };
-
-  const handleLetterChange = (letter: string | null) => {
-    setLetterFilter(letter);
-    setCurrentPage(1);
-  };
-
-  const handleSearchChange = (value: string) => {
-    setSearchQuery(value);
-    setCurrentPage(1);
-  };
-
-  const pageNumbers = useMemo(() => {
-    const pages: (number | "ellipsis")[] = [];
-    if (totalPages <= 7) {
-      for (let i = 1; i <= totalPages; i++) pages.push(i);
-    } else {
-      pages.push(1);
-      if (safePage > 3) pages.push("ellipsis");
-      const start = Math.max(2, safePage - 1);
-      const end = Math.min(totalPages - 1, safePage + 1);
-      for (let i = start; i <= end; i++) pages.push(i);
-      if (safePage < totalPages - 2) pages.push("ellipsis");
-      pages.push(totalPages);
-    }
-    return pages;
-  }, [safePage, totalPages]);
-
-  const catalogTotal = platforms.reduce((sum, p) => sum + (p.gameCount || 0), 0);
+  const chip = (key: ArcadeEra | "", label: string, n: number) => (
+    <button
+      key={key}
+      type="button"
+      aria-pressed={era === key}
+      onClick={() => setEra(key)}
+      className={`min-h-[40px] px-4 rounded-full text-sm border transition-colors ${era === key
+        ? "bg-[hsl(43,85%,55%)] text-[hsl(225,30%,8%)] border-[hsl(43,85%,55%)]"
+        : "border-[hsl(43,60%,30%)]/50 text-[hsl(45,30%,90%)] hover:border-[hsl(43,85%,55%)]"}`}
+    >
+      {label} <span className="opacity-70">{n}</span>
+    </button>
+  );
 
   return (
-    <div className="min-h-screen relative" style={{ background: "hsl(225,30%,6%)" }}>
-      <div className="fixed inset-0 z-0 opacity-10 pointer-events-none" style={{ backgroundImage: `url(${libraryBg})`, backgroundSize: "cover", backgroundPosition: "center", backgroundAttachment: "fixed" }} />
-      <div className="fixed inset-0 z-0 bg-gradient-to-b from-[hsl(225,30%,6%)]/70 via-transparent to-[hsl(225,30%,6%)]/90 pointer-events-none" />
-      <div className="max-w-7xl mx-auto px-4 py-4 relative z-10">
-        <div className="flex items-center justify-between mb-4">
-          <h1 className="text-xl font-heading gold-text font-bold" style={{ WebkitTextFillColor: "unset" }}>
-            Game Library{" "}
-            <span className="text-sm text-[hsl(45,15%,60%)] font-body ml-2">
-              {gamesLoading ? "…" : `${allGames.length || catalogTotal} games loaded`}
-            </span>
-          </h1>
-          <div className="relative w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[hsl(45,15%,60%)]" />
-            <Input
-              placeholder="Search games..."
-              value={searchQuery}
-              onChange={(e) => handleSearchChange(e.target.value)}
-              className="pl-10 bg-[hsl(225,25%,15%)] border-[hsl(43,60%,30%)]/40 text-[hsl(45,30%,90%)] placeholder:text-[hsl(45,15%,60%)] focus:border-[hsl(43,85%,55%)]"
-            />
-          </div>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-heading gold-text" style={{ WebkitTextFillColor: "unset" }}>Games</h1>
+          <p className="text-[hsl(45,15%,70%)] font-body mt-1">{games.length} games to play free in your browser.</p>
         </div>
+        <Input aria-label="Search games" placeholder="Search games" value={find} onChange={(e) => setFind(e.target.value)} className="md:w-72" />
       </div>
-
-      <div className="max-w-7xl mx-auto px-4 pb-6 flex gap-6 relative z-10">
-        <aside className="w-56 shrink-0 hidden md:block">
-          <h2 className="text-xs font-heading text-[hsl(43,85%,55%)] uppercase tracking-widest mb-3" style={{ WebkitTextFillColor: "unset" }}>Platforms</h2>
-          <div className="space-y-1">
-            <button
-              onClick={() => handlePlatformChange(null)}
-              className={`w-full text-left px-3 py-2 rounded text-sm transition flex items-center justify-between ${!selectedPlatform ? "bg-[hsl(43,85%,55%)]/15 text-[hsl(43,85%,55%)] border border-[hsl(43,60%,30%)]" : "text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)]"}`}
-            >
-              <span className="font-body">All Platforms</span>
-              <span className="text-xs opacity-60">{allGames.length || catalogTotal}</span>
-            </button>
-            {platforms.filter((p) => p.slug !== "custom" && (p.gameCount || 0) > 0).map((p) => (
-              <div key={p.id} className="flex items-center gap-1">
-                <button
-                  onClick={() => handlePlatformChange(p.slug)}
-                  className={`flex-1 text-left px-3 py-2 rounded text-sm transition flex items-center justify-between ${selectedPlatform === p.slug ? "bg-[hsl(43,85%,55%)]/15 text-[hsl(43,85%,55%)] border border-[hsl(43,60%,30%)]" : "text-[hsl(45,30%,90%)] hover:bg-[hsl(225,25%,20%)]"}`}
-                >
-                  <span className="flex items-center gap-2 font-body">
-                    <span>{p.iconEmoji}</span>
-                    <span>{p.name}</span>
-                  </span>
-                  {(p.gameCount || 0) > 0 && <span className="text-xs opacity-60">{p.gameCount}</span>}
-                </button>
-                {PLATFORM_PAGES[p.slug] && (
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-7 w-7 p-0 text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)]"
-                    onClick={() => scrapeMutation.mutate(p.slug)}
-                    disabled={scrapeMutation.isPending}
-                    title={`Scrape ${p.name} games`}
-                  >
-                    {scrapeMutation.isPending ? <Loader2 className="w-3 h-3 animate-spin" /> : <Download className="w-3 h-3" />}
-                  </Button>
-                )}
-              </div>
-            ))}
-          </div>
-        </aside>
-
-        <main className="flex-1 min-w-0">
-          <div className="flex flex-wrap gap-1 mb-4">
-            <button onClick={() => handleLetterChange(null)} className={`px-2 py-1 text-xs rounded font-heading transition ${!letterFilter ? "bg-[hsl(43,85%,55%)] text-[hsl(225,30%,8%)]" : "bg-[hsl(225,25%,15%)] text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] border border-[hsl(43,60%,30%)]/20"}`}>
-              All
-            </button>
-            {alphabet.map((letter) => (
-              <button key={letter} onClick={() => handleLetterChange(letter)} className={`px-2 py-1 text-xs rounded font-heading transition ${letterFilter === letter ? "bg-[hsl(43,85%,55%)] text-[hsl(225,30%,8%)]" : "bg-[hsl(225,25%,15%)] text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] border border-[hsl(43,60%,30%)]/20"}`}>
-                {letter}
-              </button>
-            ))}
-          </div>
-
-          {(gamesLoading || platformsLoading) && (
-            <div className="flex items-center justify-center py-20">
-              <Loader2 className="w-8 h-8 animate-spin text-[hsl(43,85%,55%)]" />
-            </div>
-          )}
-
-          {!gamesLoading && filteredGames.length === 0 && (
-            <div className="text-center py-20">
-              <Gamepad className="w-16 h-16 text-[hsl(43,60%,30%)] mx-auto mb-4" />
-              <h3 className="text-xl font-heading text-[hsl(43,85%,65%)] mb-2" style={{ WebkitTextFillColor: "unset" }}>No games found</h3>
-              <p className="text-[hsl(45,15%,60%)] mb-4 font-body">
-                {selectedPlatform ? `No matches for ${selectedPlatform.toUpperCase()}` : "Try a different search or platform filter"}
-              </p>
-            </div>
-          )}
-
-          {!gamesLoading && filteredGames.length > 0 && (
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-sm text-[hsl(45,15%,60%)] font-body">
-                Showing {startIdx + 1}–{Math.min(startIdx + GAMES_PER_PAGE, filteredGames.length)} of {filteredGames.length} games
-              </p>
-              {totalPages > 1 && (
-                <p className="text-sm text-[hsl(45,15%,60%)] font-body">Page {safePage} of {totalPages}</p>
-              )}
-            </div>
-          )}
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
-            {paginatedGames.map((game) => {
-              const colors = PLATFORM_COLORS[game.platform || ""] || { bg: "linear-gradient(135deg, hsl(225,25%,15%), hsl(225,30%,10%))", accent: "hsl(43,85%,55%)" };
-              const initial = (game.title[0] || "?").toUpperCase();
-              const thumbUrl = (game as any).thumbnailUrl;
-              return (
-                <div key={game.id} className="fantasy-panel overflow-hidden hover:animate-gem-glow transition group relative card-hover cursor-pointer" onClick={() => setLocation(`/play/${game.id}`)}>
-                  <div className="aspect-[3/4] relative overflow-hidden" style={{ background: colors.bg }}>
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="text-4xl font-heading font-bold opacity-20 select-none" style={{ color: colors.accent }}>{initial}</span>
-                      <Gamepad className="absolute bottom-1 right-1 w-4 h-4 opacity-20" style={{ color: colors.accent }} />
-                    </div>
-                    {thumbUrl && <GameCover src={thumbUrl} alt={game.title} />}
-                    <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition bg-black/60 z-10">
-                      <Play className="w-8 h-8 text-[hsl(43,85%,55%)] drop-shadow-lg" />
-                    </div>
-                    {game.isFeatured && <Star className="absolute top-1 left-1 w-3 h-3 text-[hsl(43,85%,55%)] fill-[hsl(43,85%,55%)] z-10" />}
-                  </div>
-                  <div className="p-2">
-                    <h3 className="text-xs font-heading text-[hsl(45,30%,90%)] truncate" style={{ WebkitTextFillColor: "unset" }}>{game.title}</h3>
-                    <div className="flex items-center justify-between mt-1">
-                      <Badge variant="outline" className="text-[10px] border-[hsl(43,60%,30%)]/50 text-[hsl(43,85%,55%)]">{game.platform?.toUpperCase()}</Badge>
-                      <span className="text-[10px] text-[hsl(43,85%,55%)] flex items-center gap-1 font-heading">
-                        Play <Play className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {totalPages > 1 && (
-            <nav className="flex items-center justify-center gap-1 mt-8 mb-4" aria-label="Pagination">
-              <Button variant="ghost" size="sm" onClick={() => goToPage(1)} disabled={safePage === 1} className="text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] disabled:opacity-30" aria-label="First page">
-                <ChevronsLeft className="w-4 h-4" />
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => goToPage(safePage - 1)} disabled={safePage === 1} className="text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] disabled:opacity-30" aria-label="Previous page">
-                <ChevronLeft className="w-4 h-4" />
-              </Button>
-              {pageNumbers.map((p, idx) =>
-                p === "ellipsis" ? (
-                  <span key={`e${idx}`} className="px-2 text-[hsl(45,15%,60%)]">...</span>
-                ) : (
-                  <Button key={p} variant="ghost" size="sm" onClick={() => goToPage(p)} className={`min-w-[36px] ${safePage === p ? "bg-[hsl(43,85%,55%)] text-[hsl(225,30%,8%)] hover:bg-[hsl(43,85%,60%)] font-bold" : "text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] hover:bg-[hsl(225,25%,15%)]"}`} aria-label={`Page ${p}`} aria-current={safePage === p ? "page" : undefined}>
-                    {p}
-                  </Button>
-                )
-              )}
-              <Button variant="ghost" size="sm" onClick={() => goToPage(safePage + 1)} disabled={safePage === totalPages} className="text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] disabled:opacity-30" aria-label="Next page">
-                <ChevronRight className="w-4 h-4" />
-              </Button>
-              <Button variant="ghost" size="sm" onClick={() => goToPage(totalPages)} disabled={safePage === totalPages} className="text-[hsl(45,15%,60%)] hover:text-[hsl(43,85%,55%)] disabled:opacity-30" aria-label="Last page">
-                <ChevronsRight className="w-4 h-4" />
-              </Button>
-            </nav>
-          )}
-        </main>
+      <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label="Era">
+        {chip("", "All", games.length)}
+        {(Object.keys(eras) as ArcadeEra[]).map((k) => chip(k, eras[k].name, games.filter((g) => g.era === k).length))}
       </div>
+      {era && <p className="text-sm text-[hsl(45,15%,70%)] font-body mt-3">{eras[era].about}.</p>}
+      {shown.length ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 mt-6">
+          {shown.map((g) => <ArcadeCard key={g.id} game={g} era={g.era ? eras[g.era].name : undefined} />)}
+        </div>
+      ) : (
+        <p className="text-[hsl(45,15%,70%)] font-body mt-10" role="status">No games match that.</p>
+      )}
+      <p className="mt-10 text-sm font-body">
+        <a href="https://games.grudge-studio.com" className="text-[hsl(43,85%,55%)] hover:underline inline-flex items-center gap-1">
+          Open the arcade for trailers, moments and the live stream <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+      </p>
     </div>
   );
 }

@@ -15,17 +15,17 @@ export default function Footer() {
               </h3>
             </div>
             <p className="text-[hsl(45,15%,55%)] mb-6 text-sm font-body">
-              Retro gaming portal with custom game engines and 1,360+ playable classic games.
+              Free browser games in four eras, and the tools we make them with.
             </p>
           </div>
 
           <div>
             <h4 className="font-heading text-[hsl(43,85%,55%)] text-sm uppercase tracking-wider mb-4">Play</h4>
             <ul className="space-y-2">
-              <li><Link href="/games" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Game Library</Link></li>
-              <li><Link href="/wargus" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Wargus RTS</Link></li>
-              <li><Link href="/tower-defense" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Tower Defense</Link></li>
-              <li><Link href="/avernus-3d" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Avernus 3D</Link></li>
+              <li><Link href="/games" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">All games</Link></li>
+              <li><Link href="/games?era=warlords" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Warlords</Link></li>
+              <li><Link href="/games?era=nexus" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Nexus</Link></li>
+              <li><Link href="/games?era=armada" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Armada</Link></li>
             </ul>
           </div>
 

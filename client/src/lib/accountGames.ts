@@ -28,12 +28,12 @@ export interface AccountGameCard {
 
 const RETRO_LIBRARY: AccountGameCard = {
   id: "retro-library",
-  title: "Retro Game Library",
-  description: "1,350+ classic NES, SNES, Genesis, N64, and more — emulator plays with scores.",
+  title: "Grudge Arcade",
+  description: "Every Grudge Studio game, free in your browser.",
   url: "/games",
   category: "retro",
   status: "live",
-  tags: ["retro", "solo"],
+  tags: ["solo"],
 };
 
 const FLEET_SKIP = new Set(["retro-library", "super-engine", "launcher"]);

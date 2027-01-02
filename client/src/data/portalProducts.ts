@@ -232,15 +232,6 @@ const _PORTAL_PRODUCTS_RAW = [
     external: true,
     note: "API: objectstore.grudge-studio.com",
   },
-  {
-    id: "retro-library",
-    name: "Retro Game Library",
-    href: "/games",
-    description: "Classic emulator library and retro catalog. Still available, but no longer the primary identity of the portal.",
-    status: "live",
-    section: "legacy",
-    tags: ["retro", "solo"],
-  },
   // ── Puter / External games ──
   {
     id: "betta-warlords",
