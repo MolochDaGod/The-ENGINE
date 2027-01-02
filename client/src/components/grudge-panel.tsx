@@ -337,9 +337,9 @@ function ProfileTab() {
             <div className="text-xl font-heading gold-text">{Number(player.gbuxBalance || 0).toFixed(2)}</div>
           </div>
         </div>
-        <Link href="/pvp" onClick={() => useGrudgePanelClose()}>
+        <Link href="/games" onClick={() => useGrudgePanelClose()}>
           <Button size="sm" className="dark-button text-xs">
-            <Swords className="w-3 h-3 mr-1" /> Wager
+            <Gamepad className="w-3 h-3 mr-1" /> Games
           </Button>
         </Link>
       </div>

@@ -25,6 +25,7 @@ export default function Footer() {
               <li><Link href="/games" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">All games</Link></li>
               <li><Link href="/games?era=warlords" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Warlords</Link></li>
               <li><Link href="/games?era=nexus" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Nexus</Link></li>
+              <li><Link href="/games?era=voxel" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Voxel</Link></li>
               <li><Link href="/games?era=armada" className="text-[hsl(45,15%,55%)] hover:text-[hsl(43,85%,55%)] text-sm transition-colors font-body">Armada</Link></li>
             </ul>
           </div>

@@ -174,7 +174,7 @@ function PvPTab() {
         {active.isLoading || pending.isLoading ? (
           <Loader2 className="w-5 h-5 animate-spin text-[hsl(43,85%,55%)]" />
         ) : !all.length ? (
-          <p className="text-sm text-[hsl(45,15%,60%)] font-body">No open challenges. <Link href="/pvp" className="text-[hsl(43,85%,55%)] hover:underline">Start one</Link>.</p>
+          <p className="text-sm text-[hsl(45,15%,60%)] font-body">No open challenges.</p>
         ) : (
           <ul className="space-y-2">
             {all.map((c: any) => (
@@ -188,7 +188,6 @@ function PvPTab() {
             ))}
           </ul>
         )}
-        <Link href="/pvp"><Button className="w-full mt-4 gilded-button"><Swords className="w-4 h-4 mr-2" /> Open PvP Hub</Button></Link>
       </section>
     </div>
   );
