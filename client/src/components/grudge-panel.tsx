@@ -272,6 +272,7 @@ function StatBlock({ icon: Icon, label, value }: { icon: any; label: string; val
 
 function ProfileTab() {
   const { player } = useAuth();
+  const { close } = useGrudgePanel();
   if (!player) return null;
 
   const statsQ = useQuery({
@@ -337,7 +338,7 @@ function ProfileTab() {
             <div className="text-xl font-heading gold-text">{Number(player.gbuxBalance || 0).toFixed(2)}</div>
           </div>
         </div>
-        <Link href="/games" onClick={() => useGrudgePanelClose()}>
+        <Link href="/games" onClick={close}>
           <Button size="sm" className="dark-button text-xs">
             <Gamepad className="w-3 h-3 mr-1" /> Games
           </Button>
@@ -373,7 +374,7 @@ function ProfileTab() {
       </div>
 
       <Link href="/account">
-        <Button className="w-full dark-button text-xs" onClick={() => useGrudgePanelClose()}>
+        <Button className="w-full dark-button text-xs" onClick={close}>
           Full Account Page <ChevronRight className="w-3 h-3 ml-1" />
         </Button>
       </Link>
@@ -382,11 +383,6 @@ function ProfileTab() {
 }
 
 // Need a helper to close panel from link clicks
-function useGrudgePanelClose() {
-  const { close } = useGrudgePanel();
-  close();
-}
-
 // ── Games Tab ────────────────────────────────────────────────────
 
 function GamesTab() {
